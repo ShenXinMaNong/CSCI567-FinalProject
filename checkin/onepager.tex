@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{empty}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sect}[1]{\vspace{3pt}\textbf{#1}\hspace{0.5em}}
+
+\begin{document}
+\begin{center}
+{\large\textbf{CSCI 567 Project Check-in (Oct 30)}}\\[1pt]
+Kaijie Lai, Leonard Shi, Yongchao Wang, Yunhao Ge\\[1pt]
+\small Zeng, Chen, Zhang, Xu. \emph{Are Transformers Effective for Time Series Forecasting?} AAAI 2023.
+\href{https://arxiv.org/abs/2205.13504}{arXiv:2205.13504},
+\href{https://github.com/cure-lab/LTSF-Linear}{cure-lab/LTSF-Linear}
+\end{center}
+
+\sect{1. Central claim.}
+\emph{Method:} LTSF-Linear, a one-layer linear map $W\in\mathbb{R}^{T\times L}$ from the last $L$ steps to the next $T$ steps, shared across variates; DLinear adds a moving-average trend/remainder split.
+\emph{Claim:} a one-layer linear model beats Transformer forecasters (FEDformer, Autoformer, Informer, \dots) on standard LTSF benchmarks \emph{because} permutation-invariant self-attention discards temporal order, so Transformers cannot exploit a longer look-back window.
+\emph{Evidence:} Table~2 (9 datasets, $T\in\{96,192,336,720\}$; Linear at $L{=}336$, Transformers at $L{=}96$); Fig.~4 (MSE vs.\ $L$ on Traffic/Electricity, $T{=}720$); Table~5 (input shuffling); Table~4 (Informer $\to$ Linear).
+
+\sect{2. Weakest points in the evidence.}
+\begin{enumerate}
+\item \textbf{Look-back asymmetry.} The main table compares Linear at $L{=}336$ with Transformers at $L{=}96$ and repo-default hyperparameters (App.~B.2). The only justification is Fig.~4.
+\item \textbf{Fig.~4 rests on $L{=}96$-tuned defaults and a short budget.} The released script \texttt{scripts/EXP-LookBackWindow/}\allowbreak\texttt{Formers\_LookBackWindow.sh} loops over \texttt{seq\_len} but passes \texttt{--seq\_len 96} to Autoformer/Informer/Transformer in every block (lines 23, 44, 64, 85, 106, 126, 157, 177; only the log name changes) and trains 1--3 epochs on Exchange/Traffic/Weather. Whether the authors' own runs used this script is unknown.
+\item \textbf{No variance; mixed test protocol.} Table~2 is a single seed with no error bars (ETTh1, $T{=}96$: DLinear 0.375 vs FEDformer 0.376). FEDformer's loader uses test \texttt{drop\_last=True}, the Linear models' loader \texttt{False}. Table~5 on ETTh1 actually shows large shuffle drops for Transformers (57--73\%), i.e.\ they do use order.
+\end{enumerate}
+
+\sect{3. Alternative hypothesis (draft).}
+\textbf{H1 (tuning asymmetry / training budget):} Transformers fail to benefit from a longer look-back window in this paper because they were trained with hyperparameters tuned for $L{=}96$ and a small epoch budget, not because self-attention loses temporal information. H1 fits Table~2 and Fig.~4 as reported; Table~5 does not discriminate (Exchange is near a random walk; ETTh1 drops are large for every model).
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.56\linewidth}p{0.18\linewidth}p{0.2\linewidth}@{}}
+\toprule
+Experiment (prediction table, fixed before running) & Paper predicts & H1 predicts \\
+\midrule
+A. Autoformer/Informer/Transformer $\times$ $L\in\{96,192,336,720\}$, trained to early stopping ($\le 20$ epochs, patience 3), lr chosen on validation, 3 seeds; ETTh1, Electricity ($+$Traffic), $T{=}720$ & MSE flat or rising in $L$ & MSE decreasing in $L$, at least to 336 \\
+B. Best-$L$ Transformer vs.\ DLinear ($L{=}336$), same protocol & gap stays 20--50\% & gap shrinks substantially \\
+C. DLinear under the same protocol (control) & improves with $L$ & improves with $L$ \\
+D. Released script as-is, Electricity, $L\in\{96,336,720\}$ (bug check) & --- & three identical curves \\
+\bottomrule
+\end{tabular}
+\end{center}
+Decision rule: ``benefits from $L$'' $\Leftrightarrow$ MSE$(336)<$ MSE$(96)$ for all seeds and the bootstrap 95\% CI excludes 0. Backup H2: the gap comes from channel independence $+$ normalization (RevIN), testable on ETTh1/Weather.
+
+\sect{4. Code status.}
+Repo cloned at commit \texttt{0c11366}; Python 3.11, torch 2.15 (CPU), one-line NumPy-2 patch (\texttt{np.Inf}). DLinear reproduction on ETTh1, $L{=}336$, released script settings (lr 0.005, batch 32, seed 2021). Current \texttt{DLinear.py} differs from the paper-era file (issue \#39: default init vs.\ $1/L$ init); both shown.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+MSE / MAE & $T{=}96$ & $T{=}192$ & $T{=}336$ & $T{=}720$ \\
+\midrule
+Paper (Table 2) & 0.375 / 0.399 & 0.405 / 0.416 & 0.439 / 0.443 & 0.472 / 0.490 \\
+Ours, paper-era DLinear & 0.373 / 0.396 & 0.419 / 0.431 & 0.460 / 0.459 & 0.480 / 0.494 \\
+Ours, current DLinear & 0.384 / 0.405 & 0.443 / 0.450 & 0.447 / 0.448 & 0.504 / 0.515 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Seed-to-seed spread (3 seeds, $T{=}96$): current DLinear MSE 0.372--0.384 (mean 0.377, sd 0.007), paper-era 0.373--0.377 (sd 0.002). The 3\% spread of the current code alone exceeds the 0.8\% DLinear--FEDformer gap that Table~2 reports for this cell.
+Training takes 0.2\,s/epoch on a laptop CPU; Transformers have not been run yet (timing notebook ready for Colab/Kaggle).
+
+\sect{5. Compute plan and questions.}
+Grid A is $3\times4\times2\times3\times2 = 144$ Transformer runs (+ Traffic subset), each $\le 20$ epochs; GPU-hours will be set from a one-epoch timing run. Fallbacks, in order: drop second lr on ETTh1, drop Traffic, drop $L{=}192$.
+\emph{Questions:} (i) when will the ACCESS A100 be available, and how do we register? (ii) Is $\sim$100 GPU-h realistic for this grid, or should we cut to ETTh1 + Electricity now? (iii) Is H1 an acceptable direction, or should we prioritise H2?
+\end{document}
