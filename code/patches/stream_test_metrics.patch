@@ -1,0 +1,66 @@
+diff --git a/exp/exp_main.py b/exp/exp_main.py
+index 850370b..16372b7 100644
+--- a/exp/exp_main.py
++++ b/exp/exp_main.py
+@@ -216,9 +216,11 @@ class Exp_Main(Exp_Basic):
+             print('loading model')
+             self.model.load_state_dict(torch.load(os.path.join('./checkpoints/' + setting, 'checkpoint.pth')))
+ 
+-        preds = []
+-        trues = []
+-        inputx = []
++        # Streaming MSE/MAE: holding every prediction of the test set in RAM needs
++        # >30 GB on Electricity at pred_len=720, so accumulate sums per batch instead.
++        sq_err_sum = 0.0
++        abs_err_sum = 0.0
++        n_elems = 0
+         folder_path = './test_results/' + setting + '/'
+         if not os.path.exists(folder_path):
+             os.makedirs(folder_path)
+@@ -265,9 +267,10 @@ class Exp_Main(Exp_Basic):
+                 pred = outputs  # outputs.detach().cpu().numpy()  # .squeeze()
+                 true = batch_y  # batch_y.detach().cpu().numpy()  # .squeeze()
+ 
+-                preds.append(pred)
+-                trues.append(true)
+-                inputx.append(batch_x.detach().cpu().numpy())
++                err = pred.astype(np.float64) - true.astype(np.float64)
++                sq_err_sum += float(np.square(err).sum())
++                abs_err_sum += float(np.abs(err).sum())
++                n_elems += err.size
+                 if i % 20 == 0:
+                     input = batch_x.detach().cpu().numpy()
+                     gt = np.concatenate((input[0, :, -1], true[0, :, -1]), axis=0)
+@@ -278,28 +281,17 @@ class Exp_Main(Exp_Basic):
+             test_params_flop((batch_x.shape[1],batch_x.shape[2]))
+             exit()
+             
+-        preds = np.concatenate(preds, axis=0)
+-        trues = np.concatenate(trues, axis=0)
+-        inputx = np.concatenate(inputx, axis=0)
+-
+-        # result save
+-        folder_path = './results/' + setting + '/'
+-        if not os.path.exists(folder_path):
+-            os.makedirs(folder_path)
+-
+-        mae, mse, rmse, mape, mspe, rse, corr = metric(preds, trues)
++        mse = sq_err_sum / n_elems
++        mae = abs_err_sum / n_elems
+         print('mse:{}, mae:{}'.format(mse, mae))
+         f = open("result.txt", 'a')
+         f.write(setting + "  \n")
+-        f.write('mse:{}, mae:{}, rse:{}, corr:{}'.format(mse, mae, rse, corr))
++        f.write('mse:{}, mae:{}'.format(mse, mae))
+         f.write('\n')
+         f.write('\n')
+         f.close()
+ 
+-        # np.save(folder_path + 'metrics.npy', np.array([mae, mse, rmse, mape, mspe,rse, corr]))
+-        np.save(folder_path + 'pred.npy', preds)
+-        # np.save(folder_path + 'true.npy', trues)
+-        # np.save(folder_path + 'x.npy', inputx)
++        # pred.npy is ~4 GB per Electricity run at pred_len=720; not saved.
+         return
+ 
+     def predict(self, setting, load=False):

@@ -13,6 +13,8 @@ PRED_LENS=${PRED_LENS:-"720"}
 EPOCHS=${EPOCHS:-20}
 PATIENCE=${PATIENCE:-3}
 LR=${LR:-0.0001}
+CKPT=${CKPT:-/workspace/ckpt/}   # outside the synced project dir, so pull-results skips checkpoints
+NW=${NW:-4}                     # a100-10 has 8 vCPUs
 
 run () {  # data_path data_name enc_in
   local data_path=$1 data_name=$2 enc_in=$3
@@ -38,6 +40,8 @@ run () {  # data_path data_name enc_in
       --c_out $enc_in \
       --des Exp \
       --itr 1 \
+      --checkpoints $CKPT \
+      --num_workers $NW \
       --train_epochs $EPOCHS \
       --patience $PATIENCE \
       --learning_rate $LR \
