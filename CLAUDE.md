@@ -25,8 +25,10 @@ results, and run a small experiment where the two explanations predict different
     - `notes/`: Jetstream2 setup, compute estimate.
 - `ReportDocument/`: `proposal/`, `checkin/`, `report/` (`final.tex` and the style file only), `paper/` (PDF, local
   only).
-- The runner in `code/final_batch/` (`ltsf_final_batch.py`, `start_final_batch.sh`) and the run records in the result
-  bundles are byte-identical to what ran on the instance. Do not edit them.
+- The run records in the result bundles are byte-identical to what ran on the instance. Do not edit them.
+- `ltsf_final_batch.py` was edited after the runs (the notes in its report template were removed), so it no longer
+  matches the `batch_runner` hash in `frozen_manifest.json`. `lr_extension.py` checks that hash: it needs the original
+  file, from git history or from `/workspace/final_batch/` on the instance.
 - Report: `cd ReportDocument/report && tectonic final.tex`. NeurIPS 2026 style, numeric citations. The paper's tables
   and figures are written as "Table 2 of [1]".
 

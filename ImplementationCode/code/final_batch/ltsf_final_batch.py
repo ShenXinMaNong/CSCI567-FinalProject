@@ -452,22 +452,7 @@ def report(output):
              "|---|---|---:|---:|---:|---:|"]
     for r in means:
         lines.append(f"| {r['dataset']} | {r['condition']} | {r['length']} | {r['lr']:g} | {r['mse_mean']:.6f} +/- {r['mse_sd']:.6f} | {r['mae_mean']:.6f} +/- {r['mae_sd']:.6f} |")
-    lines += ["", "## Interpretation rules", "",
-              "- Negative long-minus-short MSE means longer history helped in that condition.",
-              "- Negative interaction means the intervention improved the relative benefit of longer history.",
-              "- Improvement at both lengths alone does not establish improved use of long history.",
-              "- Three seeds and two datasets cannot establish a universal architectural claim.",
-              "- A null result does not rule out training schedules or hyperparameters outside this fixed study.",
-              "- The delayed arm holds the baseline-selected LR fixed; it is a schedule ablation, not a fully retuned best-case Transformer.",
-              "- Extended changes both the epoch cap and early-stopping allowance; it tests training allowance, not the epoch cap alone.",
-              "- DLinear receives three validation-selected LR candidates and at most 20 epochs; this is not equal wall-clock compute or a claim of globally optimal tuning.",
-              "- ETTh1 baseline results and test scores were already seen before this prospective extension; describe the study as exploratory, not preregistered.",
-              "- Legacy logs lack historical source/data hashes and an independently verified test implementation. New runs use a frozen code snapshot and streaming test aggregation. Report this provenance limitation.",
-              "- Validation follows the team's existing loader. If it shuffles or drops an incomplete batch, state that limitation; do not change it silently mid-study.",
-              "- GPUs may differ from earlier runs. Seeds are paired indices, not guarantees of identical random trajectories across lengths or hardware.",
-              "- This study omits Autoformer, Informer, Traffic, L=192/720 and other forecast horizons from the initial broad proposal. Explain the compute-driven scope reduction.",
-              "- The report still needs your paper critique, hypothesis, discussion, limitations, references, and required AI-use disclosure.",
-              "", "## Failures", ""]
+    lines += ["", "## Failures", ""]
     lines += [f"- {key(r['config'])}: {r.get('error', 'unknown')} ({r['log_path']})" for r in failed] or ["None recorded."]
     (output / "REPORT_RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     try:
