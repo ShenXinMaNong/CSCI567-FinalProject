@@ -1,0 +1,42 @@
+Verified runner, 23 snapshot files and 2 datasets against /workspace/experiments/ltsf-final-v1/frozen_manifest.json
+START Transformer_ETTh1_L96_S2021_LR1e-05_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L96_S2021_LR1e-05_baseline/attempt-001/train.log
+END Transformer_ETTh1_L96_S2021_LR1e-05_baseline [complete] seconds=106.5
+START Transformer_ETTh1_L96_S2022_LR1e-05_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L96_S2022_LR1e-05_baseline/attempt-001/train.log
+END Transformer_ETTh1_L96_S2022_LR1e-05_baseline [complete] seconds=99.6
+START Transformer_ETTh1_L96_S2023_LR1e-05_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L96_S2023_LR1e-05_baseline/attempt-001/train.log
+END Transformer_ETTh1_L96_S2023_LR1e-05_baseline [complete] seconds=108.4
+START Transformer_ETTh1_L336_S2021_LR1e-05_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L336_S2021_LR1e-05_baseline/attempt-001/train.log
+END Transformer_ETTh1_L336_S2021_LR1e-05_baseline [complete] seconds=133.7
+START Transformer_ETTh1_L336_S2022_LR1e-05_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L336_S2022_LR1e-05_baseline/attempt-001/train.log
+END Transformer_ETTh1_L336_S2022_LR1e-05_baseline [complete] seconds=134.7
+START Transformer_ETTh1_L336_S2023_LR1e-05_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L336_S2023_LR1e-05_baseline/attempt-001/train.log
+END Transformer_ETTh1_L336_S2023_LR1e-05_baseline [complete] seconds=165.8
+SELECT ETTh1 L=96: old grid -> 3e-05, extended grid -> 3e-05
+SELECT ETTh1 L=336: old grid -> 3e-05, extended grid -> 3e-05
+START Transformer_electricity_L96_S2021_LR0.001_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L96_S2021_LR0.001_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR0.001_baseline [complete] seconds=338.6
+START Transformer_electricity_L96_S2022_LR0.001_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L96_S2022_LR0.001_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR0.001_baseline [complete] seconds=337.7
+START Transformer_electricity_L96_S2023_LR0.001_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L96_S2023_LR0.001_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR0.001_baseline [complete] seconds=734.6
+START Transformer_electricity_L336_S2021_LR0.001_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2021_LR0.001_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR0.001_baseline [complete] seconds=420.4
+START Transformer_electricity_L336_S2022_LR0.001_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2022_LR0.001_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR0.001_baseline [complete] seconds=419.7
+START Transformer_electricity_L336_S2023_LR0.001_baseline -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2023_LR0.001_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR0.001_baseline [complete] seconds=617.2
+SELECT electricity L=96: old grid -> 0.0003, extended grid -> 0.001 (CHANGED)
+START Transformer_electricity_L96_S2021_LR0.001_delayed -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L96_S2021_LR0.001_delayed/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR0.001_delayed [complete] seconds=1610.5
+START Transformer_electricity_L96_S2022_LR0.001_delayed -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L96_S2022_LR0.001_delayed/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR0.001_delayed [complete] seconds=1603.2
+START Transformer_electricity_L96_S2023_LR0.001_delayed -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L96_S2023_LR0.001_delayed/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR0.001_delayed [complete] seconds=1605.6
+SELECT electricity L=336: old grid -> 0.0003, extended grid -> 0.001 (CHANGED)
+START Transformer_electricity_L336_S2021_LR0.001_delayed -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2021_LR0.001_delayed/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR0.001_delayed [complete] seconds=2005.0
+START Transformer_electricity_L336_S2022_LR0.001_delayed -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2022_LR0.001_delayed/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR0.001_delayed [complete] seconds=1999.3
+START Transformer_electricity_L336_S2023_LR0.001_delayed -> /workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2023_LR0.001_delayed/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR0.001_delayed [complete] seconds=2007.5
+DONE: 18 runs, 0 failed -> /workspace/experiments/ltsf-lr-extension-v1/summary.json

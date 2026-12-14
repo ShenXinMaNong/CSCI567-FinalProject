@@ -1,0 +1,161 @@
+{
+  "config": {
+    "model": "Transformer",
+    "dataset": "electricity",
+    "length": 336,
+    "seed": 2023,
+    "lr": 0.001,
+    "arm": "delayed",
+    "epochs": 20,
+    "patience": 20,
+    "schedule": "4"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2023_LR0.001_delayed/attempt-001/train.log",
+  "seconds": 2007.5056213570006,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 0.2226708,
+  "best_epoch": 5,
+  "epochs_run": 20,
+  "mse": 0.30500420866363165,
+  "mae": 0.3823800771818386,
+  "validation_history": [
+    [
+      1,
+      0.2286835
+    ],
+    [
+      2,
+      0.2310151
+    ],
+    [
+      3,
+      0.2358182
+    ],
+    [
+      4,
+      0.2407482
+    ],
+    [
+      5,
+      0.2226708
+    ],
+    [
+      6,
+      0.2270654
+    ],
+    [
+      7,
+      0.2241752
+    ],
+    [
+      8,
+      0.2345483
+    ],
+    [
+      9,
+      0.2323868
+    ],
+    [
+      10,
+      0.2350803
+    ],
+    [
+      11,
+      0.2396625
+    ],
+    [
+      12,
+      0.2416489
+    ],
+    [
+      13,
+      0.2761138
+    ],
+    [
+      14,
+      0.2428479
+    ],
+    [
+      15,
+      0.26637
+    ],
+    [
+      16,
+      0.2565971
+    ],
+    [
+      17,
+      0.2566507
+    ],
+    [
+      18,
+      0.2599841
+    ],
+    [
+      19,
+      0.2599792
+    ],
+    [
+      20,
+      0.2587339
+    ]
+  ],
+  "args": {
+    "seed": 2023,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-lr-extension-v1_Transformer_electricity_L336_S2023_LR0.001_delayed",
+    "model": "Transformer",
+    "data": "custom",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "electricity.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_electricity_L336_S2023_LR0.001_delayed/attempt-001/checkpoints",
+    "seq_len": 336,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 321,
+    "dec_in": 321,
+    "c_out": 321,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 20,
+    "batch_size": 32,
+    "patience": 20,
+    "learning_rate": 0.001,
+    "des": "delayed",
+    "loss": "mse",
+    "lradj": "4",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 17357,
+    "val": 1913,
+    "test": 4541
+  }
+}

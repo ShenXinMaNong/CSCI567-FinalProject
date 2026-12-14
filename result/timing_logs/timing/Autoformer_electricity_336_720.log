@@ -1,0 +1,112 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='time_electricity_336_720', model='Autoformer', data='custom', root_path='./dataset/', data_path='electricity.csv', features='M', target='OT', freq='h', checkpoints='/workspace/ckpt/', seq_len=336, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=321, dec_in=321, c_out=321, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=1, batch_size=32, patience=3, learning_rate=0.0001, des='timing', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : time_electricity_336_720_Autoformer_custom_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17357
+val 1913
+test 4541
+[W1120 02:30:54.642564552 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 60030976, total: 10733092864).
+[W1120 02:30:54.051982823 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 122945536, total: 10733092864).
+[W1120 02:30:55.265521865 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 76808192, total: 10733092864).
+[W1120 02:30:55.446321730 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 110362624, total: 10733092864).
+[W1120 02:30:55.475787886 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.475903053 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.520993380 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.521149335 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.522869894 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.522989950 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.523372012 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.523471550 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.523727403 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.523817984 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.524117991 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.524217037 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.524470536 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 123731968 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.524560847 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 123731968 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.524817932 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.524909735 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.525191818 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.525287077 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.525529235 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.525618844 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.525855691 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.525944539 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.526224507 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.526318435 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.526556424 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 119537664 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.526646414 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 119537664 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.526888882 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 123731968 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.526995233 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 123731968 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.527266996 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.527355713 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.602611647 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 133431296, total: 10733092864).
+[W1120 02:30:55.612137022 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 217317376, total: 10733092864).
+[W1120 02:30:55.612931963 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 217317376, total: 10733092864).
+[W1120 02:30:55.613096023 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 217317376, total: 10733092864).
+[W1120 02:30:55.655947954 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 60030976, total: 10733092864).
+[W1120 02:30:55.042902157 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 99876864, total: 10733092864).
+[W1120 02:30:56.211638212 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 64225280, total: 10733092864).
+[W1120 02:30:56.235720543 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 85196800, total: 10733092864).
+[W1120 02:30:56.404312818 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 208928768, total: 10733092864).
+[W1120 02:30:56.446206949 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 78905344, total: 10733092864).
+[W1120 02:30:56.465692200 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 244580352, total: 10733092864).
+[W1120 02:30:56.635592835 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 97779712, total: 10733092864).
+[W1120 02:30:56.692685173 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 60030976, total: 10733092864).
+[W1120 02:30:56.048744680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 135528448, total: 10733092864).
+[W1120 02:30:57.227192683 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 127139840, total: 10733092864).
+[W1120 02:30:57.410915765 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 52428800 bytes (free: 66322432, total: 10733092864).
+[W1120 02:30:57.429339751 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 187957248, total: 10733092864).
+[W1120 02:30:57.594256335 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 125042688, total: 10733092864).
+[W1120 02:30:57.014117206 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 64225280, total: 10733092864).
+[W1120 02:30:57.055617814 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 85196800, total: 10733092864).
+[W1120 02:30:58.461627748 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 122945536, total: 10733092864).
+[W1120 02:30:58.494833475 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 52428800 bytes (free: 95682560, total: 10733092864).
+[W1120 02:30:58.494917614 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 52428800 bytes (free: 95682560, total: 10733092864).
+Traceback (most recent call last):
+  File "/workspace/FinalProject/code/LTSF-Linear/run_longExp.py", line 120, in <module>
+    exp.train(setting)
+  File "/workspace/FinalProject/code/LTSF-Linear/exp/exp_main.py", line 163, in train
+    outputs = self.model(batch_x, batch_x_mark, dec_inp, batch_y_mark, batch_y)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FinalProject/code/LTSF-Linear/models/Autoformer.py", line 113, in forward
+    seasonal_part, trend_part = self.decoder(dec_out, enc_out, x_mask=dec_self_mask, cross_mask=dec_enc_mask,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FinalProject/code/LTSF-Linear/layers/Autoformer_EncDec.py", line 165, in forward
+    x, residual_trend = layer(x, cross, x_mask=x_mask, cross_mask=cross_mask)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FinalProject/code/LTSF-Linear/layers/Autoformer_EncDec.py", line 149, in forward
+    residual_trend = self.projection(residual_trend.permute(0, 2, 1)).transpose(1, 2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/conv.py", line 369, in _conv_forward
+    F.pad(
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/functional.py", line 5849, in pad
+    return torch._C._nn.pad(input, pad, mode, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.00 GiB of which 91.25 MiB is free. Including non-PyTorch memory, this process has 9.02 GiB memory in use. Of the allocated memory 8.02 GiB is allocated by PyTorch, and 495.76 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

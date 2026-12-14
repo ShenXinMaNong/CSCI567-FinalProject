@@ -1,0 +1,97 @@
+{
+  "config": {
+    "model": "DLinear",
+    "dataset": "ETTh1",
+    "length": 96,
+    "seed": 2022,
+    "lr": 0.01,
+    "arm": "control",
+    "epochs": 20,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2022_LR0.01_control/attempt-001/train.log",
+  "seconds": 29.132182086003013,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 1.2429518,
+  "best_epoch": 1,
+  "epochs_run": 4,
+  "mse": 0.5872888440712778,
+  "mae": 0.5554992947267533,
+  "validation_history": [
+    [
+      1,
+      1.2429518
+    ],
+    [
+      2,
+      1.3871454
+    ],
+    [
+      3,
+      1.3007054
+    ],
+    [
+      4,
+      1.309363
+    ]
+  ],
+  "args": {
+    "seed": 2022,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-final-v1_DLinear_ETTh1_L96_S2022_LR0.01_control",
+    "model": "DLinear",
+    "data": "ETTh1",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "ETTh1.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2022_LR0.01_control/attempt-001/checkpoints",
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 7,
+    "dec_in": 7,
+    "c_out": 7,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 20,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 0.01,
+    "des": "control",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 7825,
+    "val": 2161,
+    "test": 2161
+  }
+}

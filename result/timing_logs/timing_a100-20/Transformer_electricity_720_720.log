@@ -1,0 +1,24 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='time_electricity_720_720', model='Transformer', data='custom', root_path='./dataset/', data_path='electricity.csv', features='M', target='OT', freq='h', checkpoints='/workspace/ckpt/', seq_len=720, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=321, dec_in=321, c_out=321, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=1, batch_size=32, patience=3, learning_rate=0.0001, des='timing', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : time_electricity_720_720_Transformer_custom_ftM_sl720_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 16973
+val 1913
+test 4541
+	iters: 100, epoch: 1 | loss: 0.3439353
+	speed: 0.1924s/iter; left time: 82.9389s
+	iters: 200, epoch: 1 | loss: 0.2718118
+	speed: 0.1726s/iter; left time: 57.1310s
+	iters: 300, epoch: 1 | loss: 0.2654117
+	speed: 0.1737s/iter; left time: 40.1361s
+	iters: 400, epoch: 1 | loss: 0.2395893
+	speed: 0.1729s/iter; left time: 22.6558s
+	iters: 500, epoch: 1 | loss: 0.2391298
+	speed: 0.1729s/iter; left time: 5.3585s
+Epoch: 1 cost time: 92.58237099647522
+Epoch: 1, Steps: 530 | Train Loss: 0.3195860 Vali Loss: 0.2746694 Test Loss: 0.3468978
+Validation loss decreased (inf --> 0.274669).  Saving model ...
+Updating learning rate to 0.0001
+>>>>>>>testing : time_electricity_720_720_Transformer_custom_ftM_sl720_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4541
+mse:0.34680638506138256, mae:0.4143052781404636

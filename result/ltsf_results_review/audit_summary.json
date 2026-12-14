@@ -1,0 +1,53 @@
+{
+  "checks_passed": 662,
+  "runs": 96,
+  "origins": {
+    "batch": 78,
+    "legacy_log": 18
+  },
+  "new_run_wall_hours": 15.650107704625832,
+  "dlinear_fixed_lr_comparisons": [
+    {
+      "dataset": "ETTh1",
+      "lr": 0.001,
+      "mse_96": 0.5176442183664168,
+      "mse_336": 0.48404824241737515,
+      "relative_improvement_pct": 6.490167330577734
+    },
+    {
+      "dataset": "ETTh1",
+      "lr": 0.005,
+      "mse_96": 0.5410079341665227,
+      "mse_336": 0.48214542757125234,
+      "relative_improvement_pct": 10.880155886429655
+    },
+    {
+      "dataset": "ETTh1",
+      "lr": 0.01,
+      "mse_96": 0.5404510407928941,
+      "mse_336": 0.48628351797746583,
+      "relative_improvement_pct": 10.022651216650303
+    },
+    {
+      "dataset": "electricity",
+      "lr": 0.001,
+      "mse_96": 0.24261168700793853,
+      "mse_336": 0.20370522043049594,
+      "relative_improvement_pct": 16.036517884717373
+    },
+    {
+      "dataset": "electricity",
+      "lr": 0.005,
+      "mse_96": 0.24236686877502986,
+      "mse_336": 0.2032201721485046,
+      "relative_improvement_pct": 16.151834953506818
+    },
+    {
+      "dataset": "electricity",
+      "lr": 0.01,
+      "mse_96": 0.2425368329673498,
+      "mse_336": 0.20364022308715404,
+      "relative_improvement_pct": 16.03740322833027
+    }
+  ]
+}

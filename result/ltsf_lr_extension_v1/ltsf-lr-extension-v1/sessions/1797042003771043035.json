@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-12T02:20:03.771068+00:00",
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "torch": "2.14.0+cu132",
+  "numpy": "2.3.5",
+  "runner": "/workspace/final_batch/ltsf_final_batch.py",
+  "source": "/workspace/experiments/ltsf-final-v1/source_snapshot",
+  "new_lrs": {
+    "ETTh1": 1e-05,
+    "electricity": 0.001
+  },
+  "based_on": "/workspace/experiments/ltsf-final-v1"
+}

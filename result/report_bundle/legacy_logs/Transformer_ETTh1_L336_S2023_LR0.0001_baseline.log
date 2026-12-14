@@ -1,0 +1,50 @@
+Args in experiment:
+Namespace(seed=2023, is_training=1, train_only=False, model_id='leonard-baseline-L336-S2023-viBjfj', model='Transformer', data='ETTh1', root_path='./dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/experiments/leonard-baseline-L336-S2023-viBjfj/checkpoints', seq_len=336, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='baseline', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : leonard-baseline-L336-S2023-viBjfj_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_baseline_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7585
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.4952770
+	speed: 0.1163s/iter; left time: 264.2131s
+	iters: 200, epoch: 1 | loss: 0.3474436
+	speed: 0.0983s/iter; left time: 213.3691s
+Epoch: 1 cost time: 23.960678577423096
+Epoch: 1, Steps: 237 | Train Loss: 0.4651255 Vali Loss: 1.5641136 Test Loss: 1.2223729
+Validation loss decreased (inf --> 1.564114).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.2834914
+	speed: 0.1940s/iter; left time: 394.5148s
+	iters: 200, epoch: 2 | loss: 0.2642826
+	speed: 0.0929s/iter; left time: 179.6242s
+Epoch: 2 cost time: 22.233458995819092
+Epoch: 2, Steps: 237 | Train Loss: 0.2895645 Vali Loss: 1.5430331 Test Loss: 1.1687689
+Validation loss decreased (1.564114 --> 1.543033).  Saving model ...
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.2552902
+	speed: 0.1883s/iter; left time: 338.3122s
+	iters: 200, epoch: 3 | loss: 0.2452130
+	speed: 0.0931s/iter; left time: 157.9537s
+Epoch: 3 cost time: 22.252197742462158
+Epoch: 3, Steps: 237 | Train Loss: 0.2562425 Vali Loss: 1.5911577 Test Loss: 1.2003334
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.2405094
+	speed: 0.1878s/iter; left time: 292.9125s
+	iters: 200, epoch: 4 | loss: 0.2438945
+	speed: 0.0929s/iter; left time: 135.6673s
+Epoch: 4 cost time: 22.217095613479614
+Epoch: 4, Steps: 237 | Train Loss: 0.2426841 Vali Loss: 1.6300055 Test Loss: 1.2124442
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.2358189
+	speed: 0.1917s/iter; left time: 253.5606s
+	iters: 200, epoch: 5 | loss: 0.2374041
+	speed: 0.0928s/iter; left time: 113.4821s
+Epoch: 5 cost time: 22.224576234817505
+Epoch: 5, Steps: 237 | Train Loss: 0.2350455 Vali Loss: 1.6276592 Test Loss: 1.2224792
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : leonard-baseline-L336-S2023-viBjfj_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_baseline_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:1.1661229630983858, mae:0.8851412116627567

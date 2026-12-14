@@ -1,0 +1,58 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='leonard-lr-sweep-OmiQ4H_L336_S2021_LR0.0003', model='Transformer', data='ETTh1', root_path='./dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2021_LR0.0003/checkpoints', seq_len=336, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0003, des='lr_sweep', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : leonard-lr-sweep-OmiQ4H_L336_S2021_LR0.0003_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_lr_sweep_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7585
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.3533283
+	speed: 0.1127s/iter; left time: 256.0088s
+	iters: 200, epoch: 1 | loss: 0.2877927
+	speed: 0.0974s/iter; left time: 211.4861s
+Epoch: 1 cost time: 23.648738384246826
+Epoch: 1, Steps: 237 | Train Loss: 0.3855099 Vali Loss: 1.5124813 Test Loss: 1.1102449
+Validation loss decreased (inf --> 1.512481).  Saving model ...
+Updating learning rate to 0.0003
+	iters: 100, epoch: 2 | loss: 0.2434709
+	speed: 0.1949s/iter; left time: 396.4495s
+	iters: 200, epoch: 2 | loss: 0.2397995
+	speed: 0.0990s/iter; left time: 191.4400s
+Epoch: 2 cost time: 23.548673629760742
+Epoch: 2, Steps: 237 | Train Loss: 0.2454659 Vali Loss: 1.5120579 Test Loss: 1.0952454
+Validation loss decreased (1.512481 --> 1.512058).  Saving model ...
+Updating learning rate to 0.00015
+	iters: 100, epoch: 3 | loss: 0.1952696
+	speed: 0.1992s/iter; left time: 357.9347s
+	iters: 200, epoch: 3 | loss: 0.1821349
+	speed: 0.0972s/iter; left time: 164.8757s
+Epoch: 3 cost time: 23.244857788085938
+Epoch: 3, Steps: 237 | Train Loss: 0.1937250 Vali Loss: 1.5000037 Test Loss: 1.0652300
+Validation loss decreased (1.512058 --> 1.500004).  Saving model ...
+Updating learning rate to 7.5e-05
+	iters: 100, epoch: 4 | loss: 0.1778582
+	speed: 0.2001s/iter; left time: 312.2142s
+	iters: 200, epoch: 4 | loss: 0.1672117
+	speed: 0.0970s/iter; left time: 141.5940s
+Epoch: 4 cost time: 23.236726760864258
+Epoch: 4, Steps: 237 | Train Loss: 0.1735687 Vali Loss: 1.5014429 Test Loss: 1.0586556
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 3.75e-05
+	iters: 100, epoch: 5 | loss: 0.1599467
+	speed: 0.1983s/iter; left time: 262.4107s
+	iters: 200, epoch: 5 | loss: 0.1664511
+	speed: 0.0969s/iter; left time: 118.5390s
+Epoch: 5 cost time: 23.22429609298706
+Epoch: 5, Steps: 237 | Train Loss: 0.1638276 Vali Loss: 1.5053667 Test Loss: 1.0603762
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.875e-05
+	iters: 100, epoch: 6 | loss: 0.1609506
+	speed: 0.1929s/iter; left time: 209.4781s
+	iters: 200, epoch: 6 | loss: 0.1486726
+	speed: 0.0922s/iter; left time: 90.9254s
+Epoch: 6 cost time: 22.079198122024536
+Epoch: 6, Steps: 237 | Train Loss: 0.1588234 Vali Loss: 1.5038329 Test Loss: 1.0441769
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : leonard-lr-sweep-OmiQ4H_L336_S2021_LR0.0003_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_lr_sweep_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:1.0641103920300645, mae:0.8297900706504053

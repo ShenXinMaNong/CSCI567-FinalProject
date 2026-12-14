@@ -1,0 +1,161 @@
+{
+  "config": {
+    "model": "Transformer",
+    "dataset": "ETTh1",
+    "length": 336,
+    "seed": 2022,
+    "lr": 3e-05,
+    "arm": "extended",
+    "epochs": 20,
+    "patience": 20,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2022_LR3e-05_extended/attempt-001/train.log",
+  "seconds": 629.2328230990024,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 1.4517823,
+  "best_epoch": 14,
+  "epochs_run": 20,
+  "mse": 1.0074263311815006,
+  "mae": 0.8060824654491735,
+  "validation_history": [
+    [
+      1,
+      1.6941363
+    ],
+    [
+      2,
+      1.4959723
+    ],
+    [
+      3,
+      1.45609
+    ],
+    [
+      4,
+      1.4659981
+    ],
+    [
+      5,
+      1.453729
+    ],
+    [
+      6,
+      1.452841
+    ],
+    [
+      7,
+      1.45316
+    ],
+    [
+      8,
+      1.4538764
+    ],
+    [
+      9,
+      1.4546978
+    ],
+    [
+      10,
+      1.4529035
+    ],
+    [
+      11,
+      1.4540865
+    ],
+    [
+      12,
+      1.452323
+    ],
+    [
+      13,
+      1.4541767
+    ],
+    [
+      14,
+      1.4517823
+    ],
+    [
+      15,
+      1.4532727
+    ],
+    [
+      16,
+      1.4538095
+    ],
+    [
+      17,
+      1.4526205
+    ],
+    [
+      18,
+      1.4535094
+    ],
+    [
+      19,
+      1.4530092
+    ],
+    [
+      20,
+      1.454077
+    ]
+  ],
+  "args": {
+    "seed": 2022,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-final-v1_Transformer_ETTh1_L336_S2022_LR3e-05_extended",
+    "model": "Transformer",
+    "data": "ETTh1",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "ETTh1.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2022_LR3e-05_extended/attempt-001/checkpoints",
+    "seq_len": 336,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 7,
+    "dec_in": 7,
+    "c_out": 7,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 20,
+    "batch_size": 32,
+    "patience": 20,
+    "learning_rate": 3e-05,
+    "des": "extended",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 7585,
+    "val": 2161,
+    "test": 2161
+  }
+}

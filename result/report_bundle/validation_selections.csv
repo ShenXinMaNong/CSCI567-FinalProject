@@ -1,0 +1,9 @@
+model,dataset,length,selected_lr,rule
+Transformer,ETTh1,96,3e-05,mean best validation loss across 3 seeds
+DLinear,ETTh1,96,0.005,mean best validation loss across 3 seeds
+Transformer,ETTh1,336,3e-05,mean best validation loss across 3 seeds
+DLinear,ETTh1,336,0.01,mean best validation loss across 3 seeds
+Transformer,electricity,96,0.0003,mean best validation loss across 3 seeds
+DLinear,electricity,96,0.001,mean best validation loss across 3 seeds
+Transformer,electricity,336,0.0003,mean best validation loss across 3 seeds
+DLinear,electricity,336,0.01,mean best validation loss across 3 seeds

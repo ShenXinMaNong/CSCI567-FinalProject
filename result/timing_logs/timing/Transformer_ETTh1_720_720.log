@@ -1,0 +1,24 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='time_ETTh1_720_720', model='Transformer', data='ETTh1', root_path='./dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/ckpt/', seq_len=720, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=1, batch_size=32, patience=3, learning_rate=0.0001, des='timing', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : time_ETTh1_720_720_Transformer_ETTh1_ftM_sl720_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7201
+val 2161
+test 2161
+[W1120 02:25:08.554891107 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 566231040 bytes (free: 170852352, total: 10733092864).
+[W1120 02:25:08.627256649 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 603979776 bytes (free: 179240960, total: 10733092864).
+[W1120 02:25:08.924594145 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 80674816, total: 10733092864).
+[W1120 02:25:08.931770618 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 112132096, total: 10733092864).
+[W1120 02:25:08.951620703 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 112132096, total: 10733092864).
+[W1120 02:25:08.951705373 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 278921216 bytes (free: 112132096, total: 10733092864).
+	iters: 100, epoch: 1 | loss: 0.4670961
+	speed: 0.2731s/iter; left time: 34.4167s
+	iters: 200, epoch: 1 | loss: 0.3352617
+	speed: 0.2924s/iter; left time: 7.6029s
+Epoch: 1 cost time: 64.11685132980347
+Epoch: 1, Steps: 225 | Train Loss: 0.4552165 Vali Loss: 1.5164171 Test Loss: 1.5403684
+Validation loss decreased (inf --> 1.516417).  Saving model ...
+Updating learning rate to 0.0001
+>>>>>>>testing : time_ETTh1_720_720_Transformer_ETTh1_ftM_sl720_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:1.5369157791137695, mae:1.0552655458450317

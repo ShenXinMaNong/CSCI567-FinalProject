@@ -22,6 +22,9 @@ fi
 # --seed CLI flag (upstream hard-codes 2021)
 (cd LTSF-Linear && git apply --check ../patches/seed_arg.patch 2>/dev/null \
   && git apply ../patches/seed_arg.patch || true)
+# streaming MSE/MAE in Exp_Main.test (the original keeps the whole test set in RAM)
+(cd LTSF-Linear && git apply --check ../patches/stream_test_metrics.patch 2>/dev/null \
+  && git apply ../patches/stream_test_metrics.patch || true)
 
 bash download_data.sh "${@:-ETTh1}"
 echo "setup done"

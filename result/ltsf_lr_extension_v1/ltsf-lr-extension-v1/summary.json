@@ -1,0 +1,264 @@
+{
+  "new_lrs": {
+    "ETTh1": 1e-05,
+    "electricity": 0.001
+  },
+  "selections": [
+    {
+      "dataset": "ETTh1",
+      "length": 96,
+      "old_lr": 3e-05,
+      "new_lr": 3e-05,
+      "changed": false,
+      "mean_best_val_old_grid": {
+        "3e-05": 1.4178103333333334,
+        "0.0001": 1.4456189,
+        "0.0003": 1.4326898
+      },
+      "mean_best_val_new_grid": {
+        "1e-05": 1.5906553333333333,
+        "3e-05": 1.4178103333333334,
+        "0.0001": 1.4456189,
+        "0.0003": 1.4326898
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "length": 336,
+      "old_lr": 3e-05,
+      "new_lr": 3e-05,
+      "changed": false,
+      "mean_best_val_old_grid": {
+        "3e-05": 1.4503281666666668,
+        "0.0001": 1.4652178333333332,
+        "0.0003": 1.4854882
+      },
+      "mean_best_val_new_grid": {
+        "1e-05": 1.6001507666666666,
+        "3e-05": 1.4503281666666668,
+        "0.0001": 1.4652178333333332,
+        "0.0003": 1.4854882
+      }
+    },
+    {
+      "dataset": "electricity",
+      "length": 96,
+      "old_lr": 0.0003,
+      "new_lr": 0.001,
+      "changed": true,
+      "mean_best_val_old_grid": {
+        "3e-05": 0.2606532,
+        "0.0001": 0.23620033333333332,
+        "0.0003": 0.2285236
+      },
+      "mean_best_val_new_grid": {
+        "3e-05": 0.2606532,
+        "0.0001": 0.23620033333333332,
+        "0.0003": 0.2285236,
+        "0.001": 0.2207378
+      }
+    },
+    {
+      "dataset": "electricity",
+      "length": 336,
+      "old_lr": 0.0003,
+      "new_lr": 0.001,
+      "changed": true,
+      "mean_best_val_old_grid": {
+        "3e-05": 0.2585615333333333,
+        "0.0001": 0.24403686666666669,
+        "0.0003": 0.2317902
+      },
+      "mean_best_val_new_grid": {
+        "3e-05": 0.2585615333333333,
+        "0.0001": 0.24403686666666669,
+        "0.0003": 0.2317902,
+        "0.001": 0.22335263333333333
+      }
+    }
+  ],
+  "runs": [
+    {
+      "key": "Transformer_ETTh1_L336_S2021_LR1e-05_baseline",
+      "status": "complete",
+      "best_val": 1.5850292,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 1.3963550481889238,
+      "mae": 0.9688182821766822,
+      "seconds": 133.68163321200007
+    },
+    {
+      "key": "Transformer_ETTh1_L336_S2022_LR1e-05_baseline",
+      "status": "complete",
+      "best_val": 1.614102,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 1.3708831371273735,
+      "mae": 0.9662448645120837,
+      "seconds": 134.736973734
+    },
+    {
+      "key": "Transformer_ETTh1_L336_S2023_LR1e-05_baseline",
+      "status": "complete",
+      "best_val": 1.6013211,
+      "best_epoch": 2,
+      "epochs_run": 5,
+      "mse": 1.3292981246084976,
+      "mae": 0.9484825799416916,
+      "seconds": 165.76820938600008
+    },
+    {
+      "key": "Transformer_ETTh1_L96_S2021_LR1e-05_baseline",
+      "status": "complete",
+      "best_val": 1.5854174,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 1.2257090457657698,
+      "mae": 0.8989373100444892,
+      "seconds": 106.519535082
+    },
+    {
+      "key": "Transformer_ETTh1_L96_S2022_LR1e-05_baseline",
+      "status": "complete",
+      "best_val": 1.6011797,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 1.1936082529884122,
+      "mae": 0.8897962479616375,
+      "seconds": 99.58198872599996
+    },
+    {
+      "key": "Transformer_ETTh1_L96_S2023_LR1e-05_baseline",
+      "status": "complete",
+      "best_val": 1.5853689,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 1.2333095726833254,
+      "mae": 0.9088339286254453,
+      "seconds": 108.428140955
+    },
+    {
+      "key": "Transformer_electricity_L336_S2021_LR0.001_baseline",
+      "status": "complete",
+      "best_val": 0.2186213,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 0.2875887230570408,
+      "mae": 0.3688914381076375,
+      "seconds": 420.4318937600001
+    },
+    {
+      "key": "Transformer_electricity_L336_S2021_LR0.001_delayed",
+      "status": "complete",
+      "best_val": 0.2186213,
+      "best_epoch": 1,
+      "epochs_run": 20,
+      "mse": 0.2875887230570408,
+      "mae": 0.3688914381076375,
+      "seconds": 2005.0493038759996
+    },
+    {
+      "key": "Transformer_electricity_L336_S2022_LR0.001_baseline",
+      "status": "complete",
+      "best_val": 0.2230112,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 0.30626017522593135,
+      "mae": 0.38386222090578087,
+      "seconds": 419.743321466
+    },
+    {
+      "key": "Transformer_electricity_L336_S2022_LR0.001_delayed",
+      "status": "complete",
+      "best_val": 0.2230112,
+      "best_epoch": 1,
+      "epochs_run": 20,
+      "mse": 0.30626017522593135,
+      "mae": 0.38386222090578087,
+      "seconds": 1999.3401474080001
+    },
+    {
+      "key": "Transformer_electricity_L336_S2023_LR0.001_baseline",
+      "status": "complete",
+      "best_val": 0.2284254,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "mse": 0.3088451462212099,
+      "mae": 0.3794860990413908,
+      "seconds": 617.2210306399998
+    },
+    {
+      "key": "Transformer_electricity_L336_S2023_LR0.001_delayed",
+      "status": "complete",
+      "best_val": 0.2226708,
+      "best_epoch": 5,
+      "epochs_run": 20,
+      "mse": 0.30500420866363165,
+      "mae": 0.3823800771818386,
+      "seconds": 2007.5056213570006
+    },
+    {
+      "key": "Transformer_electricity_L96_S2021_LR0.001_baseline",
+      "status": "complete",
+      "best_val": 0.2243948,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 0.28431650096339944,
+      "mae": 0.3687641473882518,
+      "seconds": 338.59741841899995
+    },
+    {
+      "key": "Transformer_electricity_L96_S2021_LR0.001_delayed",
+      "status": "complete",
+      "best_val": 0.2182402,
+      "best_epoch": 7,
+      "epochs_run": 20,
+      "mse": 0.29167941641250655,
+      "mae": 0.37084210800207307,
+      "seconds": 1610.5356146240001
+    },
+    {
+      "key": "Transformer_electricity_L96_S2022_LR0.001_baseline",
+      "status": "complete",
+      "best_val": 0.219657,
+      "best_epoch": 1,
+      "epochs_run": 4,
+      "mse": 0.29517876418904115,
+      "mae": 0.3783306034682966,
+      "seconds": 337.701282299
+    },
+    {
+      "key": "Transformer_electricity_L96_S2022_LR0.001_delayed",
+      "status": "complete",
+      "best_val": 0.219657,
+      "best_epoch": 1,
+      "epochs_run": 20,
+      "mse": 0.29517876418904115,
+      "mae": 0.3783306034682966,
+      "seconds": 1603.2174574719993
+    },
+    {
+      "key": "Transformer_electricity_L96_S2023_LR0.001_baseline",
+      "status": "complete",
+      "best_val": 0.2181616,
+      "best_epoch": 6,
+      "epochs_run": 9,
+      "mse": 0.3073801146223748,
+      "mae": 0.3806338452426175,
+      "seconds": 734.5732205939998
+    },
+    {
+      "key": "Transformer_electricity_L96_S2023_LR0.001_delayed",
+      "status": "complete",
+      "best_val": 0.2233001,
+      "best_epoch": 2,
+      "epochs_run": 20,
+      "mse": 0.30927995871033676,
+      "mae": 0.3864522731982321,
+      "seconds": 1605.5920904530012
+    }
+  ],
+  "failed": [],
+  "finished_utc": "2026-12-12T06:20:52.328358+00:00"
+}

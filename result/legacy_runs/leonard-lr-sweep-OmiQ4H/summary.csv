@@ -1,0 +1,13 @@
+seq_len,seed,learning_rate,best_val_loss,exit_code,log_path
+96,2021,0.00003,1.4108396,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L96_S2021_LR0.00003/train.log
+336,2021,0.00003,1.4357105,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2021_LR0.00003/train.log
+96,2022,0.00003,1.3843067,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L96_S2022_LR0.00003/train.log
+336,2022,0.00003,1.4528395,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2022_LR0.00003/train.log
+96,2023,0.00003,1.4582847,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L96_S2023_LR0.00003/train.log
+336,2023,0.00003,1.4624345,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2023_LR0.00003/train.log
+96,2021,0.0003,1.4428675,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L96_S2021_LR0.0003/train.log
+336,2021,0.0003,1.5000037,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2021_LR0.0003/train.log
+96,2022,0.0003,1.3910158,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L96_S2022_LR0.0003/train.log
+336,2022,0.0003,1.448301,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2022_LR0.0003/train.log
+96,2023,0.0003,1.4641861,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L96_S2023_LR0.0003/train.log
+336,2023,0.0003,1.5081599,0,/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2023_LR0.0003/train.log

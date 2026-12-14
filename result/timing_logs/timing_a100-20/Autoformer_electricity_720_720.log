@@ -1,0 +1,24 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='time_electricity_720_720', model='Autoformer', data='custom', root_path='./dataset/', data_path='electricity.csv', features='M', target='OT', freq='h', checkpoints='/workspace/ckpt/', seq_len=720, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=321, dec_in=321, c_out=321, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=1, batch_size=32, patience=3, learning_rate=0.0001, des='timing', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : time_electricity_720_720_Autoformer_custom_ftM_sl720_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 16973
+val 1913
+test 4541
+	iters: 100, epoch: 1 | loss: 0.3010505
+	speed: 0.2246s/iter; left time: 96.8213s
+	iters: 200, epoch: 1 | loss: 0.2870518
+	speed: 0.2062s/iter; left time: 68.2556s
+	iters: 300, epoch: 1 | loss: 0.2270998
+	speed: 0.2063s/iter; left time: 47.6459s
+	iters: 400, epoch: 1 | loss: 0.1974265
+	speed: 0.2062s/iter; left time: 27.0057s
+	iters: 500, epoch: 1 | loss: 0.1718666
+	speed: 0.2060s/iter; left time: 6.3857s
+Epoch: 1 cost time: 110.11236071586609
+Epoch: 1, Steps: 530 | Train Loss: 0.2592523 Vali Loss: 0.2146565 Test Loss: 0.2629057
+Validation loss decreased (inf --> 0.214656).  Saving model ...
+Updating learning rate to 0.0001
+>>>>>>>testing : time_electricity_720_720_Autoformer_custom_ftM_sl720_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4541
+mse:0.26283128864893346, mae:0.3615585044452901
