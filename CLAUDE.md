@@ -23,8 +23,8 @@ results, and run a small experiment where the two explanations predict different
     - `result/`: `report_bundle/` (ltsf-final-v1), `ltsf_lr_extension_v1/`, `ltsf_results_review/`, `figures/`,
       `timing_logs/`, `legacy_runs/`, `dlinear_reproduction/`.
     - `notes/`: Jetstream2 setup, compute estimate.
-- `ReportDocument/`: `proposal/`, `checkin/`, `report/` (`final.tex` and the style file only), `paper/` (PDF, local
-  only).
+- `ReportDocument/`: `proposal/`, `checkin/`, `report/` (`final.tex` and the style file only; local only,
+  git-ignored), `paper/` (PDF, local only).
 - The run records in the result bundles are byte-identical to what ran on the instance. Do not edit them.
 - `ltsf_final_batch.py` was edited after the runs (the notes in its report template were removed), so it no longer
   matches the `batch_runner` hash in `frozen_manifest.json`. `lr_extension.py` checks that hash: it needs the original

@@ -15,6 +15,9 @@ ImplementationCode/code/logs/
 !ImplementationCode/result/**/*.log
 # the paper's PDF stays local: get it from https://arxiv.org/abs/2205.13504
 ReportDocument/paper/
+# the LaTeX source of the final report stays local
+ReportDocument/report/*.tex
+ReportDocument/report/*.sty
 # local backups and macOS files
 *.bak
 .DS_Store
