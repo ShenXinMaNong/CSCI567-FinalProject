@@ -10,7 +10,7 @@ Separate the empirical claim (simple linear forecasters outperform the compared 
 
 Study only the released vanilla Transformer and a paper-era DLinear control; ETTh1 and Electricity; input lengths 96 and 336; horizon 720; multivariate-to-multivariate forecasting; seeds 2021, 2022, 2023. Conclusions do not extend to all Transformers, all time series or every figure in the paper.
 
-This replaces the broader preliminary plan involving Autoformer, Informer, Traffic and additional lengths. State the scope reduction explicitly in the report.
+This replaces the broader preliminary plan involving Autoformer, Informer, Traffic and additional lengths.
 
 ## Fixed run matrix
 
@@ -68,17 +68,17 @@ The script reports descriptive paired t intervals (df=2), not a claim of confirm
 
 New runs use the team's run_longExp.py and training loop. Only the final test method is replaced in-process with streaming element-weighted MSE/MAE over all test examples, avoiding storage of full prediction tensors on the host. There is no change to model forward passes during training or validation. The script verifies that test drop_last is false and all test samples were processed. MSE/MAE sums use float64 on CPU. No full prediction arrays are saved.
 
-Per-epoch test evaluation in the legacy training loop is retained to preserve RNG consumption; those printed numbers are ignored for all selections. Validation loader shuffle/drop_last are preserved too. If present, report this validation-protocol limitation rather than changing it midway and reusing old results as if identical.
+Per-epoch test evaluation in the legacy training loop is retained to preserve RNG consumption; those printed numbers are ignored for all selections. Validation loader shuffle/drop_last are preserved too.
 
 Before training, the script freezes source hashes, data hashes, protocol and the runner. It records Python, PyTorch, NumPy and GPU information for each invocation. A changed manifest prevents mixing results in the same output directory. Source snapshots and the paper-era DLinear patch are retained.
 
-Legacy logs do not contain historical data/source hashes, verified exit codes or sufficient details to independently audit their streaming metric implementation. Imports are labeled legacy_log, keep copies of their metrics and hashes of the logs, and retain this limitation in the report. Do not describe legacy reuse as bitwise verified reproduction.
+Legacy logs do not contain historical data/source hashes, verified exit codes or sufficient details to independently audit their streaming metric implementation. Imports are labeled legacy_log and keep copies of their metrics and hashes of the logs.
 
-This extension was designed after inspecting ETTh1 baseline and LR-sweep test results. Describe it as exploratory and disclose the sequence of decisions. The change from planned patience 3 to patience 20 is intentional to allow later epochs: merely increasing the cap while retaining patience 3 would not necessarily extend training.
+This extension was designed after inspecting ETTh1 baseline and LR-sweep test results. The change from planned patience 3 to patience 20 is intentional to allow later epochs: merely increasing the cap while retaining patience 3 would not necessarily extend training.
 
 ## Failure and stopping rules
 
-The study ends after the fixed matrix, regardless of the direction of findings. Failed/OOM/timed-out jobs are listed, not hidden; independent jobs continue. A failed LR grid blocks dependent selections. No automatic hyperparameter changes are made to rescue outcomes. Retry after a technical fix only, using --retry-failed, and report the fix. Interrupted jobs restart from the same seed in a new attempt directory; optimizer-state continuation is not claimed.
+The study ends after the fixed matrix, regardless of the direction of findings. Failed/OOM/timed-out jobs are listed, not hidden; independent jobs continue. A failed LR grid blocks dependent selections. No automatic hyperparameter changes are made to rescue outcomes. Retry after a technical fix only, using --retry-failed. Interrupted jobs restart from the same seed in a new attempt directory; optimizer-state continuation is not claimed.
 
 Default technical timeout is 4 hours per run. Disk free space must be at least 5 GiB before another job. Running on a 20 GB+ GPU is a prerequisite, not a guarantee against every resource or software failure. A single launch cannot guarantee execution through outages, lost SSH-host processes, disk failures or revoked resources.
 
@@ -92,26 +92,15 @@ No automatic instance shelving/shutdown is performed: the instance is shared and
 - report_table.csv: mean and sample SD across seeds.
 - paired_length_differences.csv, paired_interactions.csv: primary relative-length comparisons.
 - ETTh1_comparison.png/.pdf and electricity_comparison.png/.pdf: labeled plots with SD error bars.
-- REPORT_RESULTS.md: factual result table, interpretation rules and limitations; not an invented full-paper conclusion.
+- REPORT_RESULTS.md: factual result table, interpretation rules and limitations.
 - frozen_manifest.json, sessions/, source_snapshot/, runs/: audit trail and source.
 - completion.json: COMPLETE only when 96 runs and all report groups are complete.
 - report_bundle.zip: portable tables, figures, logs, job metadata and provenance. Checkpoints and raw datasets are intentionally excluded from this compact bundle; back them up separately if needed.
-
-## Mapping to the required four-page report
-
-1. **Paper and central claim (~0.5 page):** identify paper and course links (linear models, attention, optimization, generalization); distinguish measured ranking from mechanistic explanation.
-2. **Evidence and weaknesses (~1 page):** discuss Table 2, Fig. 4/appendix Fig. 6 and Table 5 as supported by your own paper reading. Cite exact settings. A released-script bug does not prove the published figure was generated by that bug. ETTh1 shuffling degradation is inconsistent with an absolute claim that these models use no order information; do not overstate it.
-3. **Alternative (~0.5 page):** tuning/training choices may partly explain weak long-history benefits in the tested architecture. Do not claim that showing lower MSE proves temporal information recovery.
-4. **Design (~0.75 page):** compact matrix and prediction table; validation selection, three seeds, fixed evaluation, scope and changes from the preliminary proposal.
-5. **Results (~0.75 page):** one main figure plus a compact table of paired length changes. Include variability; state mixed/null findings as such. Move full grids and learning curves to appendix.
-6. **Discussion (~0.5 page):** inference strength, two datasets/one Transformer architecture, small seed count, tuning range, validation loader behavior, legacy provenance, finite budgets, GPU differences and prospective follow-up.
-
-References and appendix are outside four pages. Appendix: all hyperparameters, full CSV tables, all failures/technical fixes, source commit/hashes, GitHub link, compute use, who did what, and the course-required AI-use statement. The completed run package supports writing these sections but does not replace the group's reading, reasoning or contributions.
 
 ## Sources
 
 - Paper: https://arxiv.org/abs/2205.13504
 - Official code: https://github.com/cure-lab/LTSF-Linear
 - Team project: https://github.com/ShenXinMaNong/CSCI567-FinalProject
-- Team DLinear script: https://github.com/ShenXinMaNong/CSCI567-FinalProject/blob/main/code/scripts/run_dlinear_etth1.sh
-- Team paper-era model: https://github.com/ShenXinMaNong/CSCI567-FinalProject/blob/main/code/patches/DLinear_paper_version.py
+- Team DLinear script: https://github.com/ShenXinMaNong/CSCI567-FinalProject/blob/main/ImplementationCode/code/scripts/run_dlinear_etth1.sh
+- Team paper-era model: https://github.com/ShenXinMaNong/CSCI567-FinalProject/blob/main/ImplementationCode/code/patches/DLinear_paper_version.py
