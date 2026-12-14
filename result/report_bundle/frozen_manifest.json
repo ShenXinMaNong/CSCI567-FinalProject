@@ -1,0 +1,87 @@
+{
+  "protocol": {
+    "version": "ltsf-final-v1",
+    "datasets": [
+      "ETTh1",
+      "electricity"
+    ],
+    "lengths": [
+      96,
+      336
+    ],
+    "seeds": [
+      2021,
+      2022,
+      2023
+    ],
+    "horizon": 720,
+    "batch_size": 32,
+    "transformer_lrs": [
+      3e-05,
+      0.0001,
+      0.0003
+    ],
+    "dlinear_lrs": [
+      0.001,
+      0.005,
+      0.01
+    ],
+    "baseline": {
+      "epochs": 10,
+      "patience": 3,
+      "schedule": "type1"
+    },
+    "extended": {
+      "epochs": 20,
+      "patience": 20,
+      "schedule": "type1"
+    },
+    "delayed": {
+      "epochs": 20,
+      "patience": 20,
+      "schedule": "4"
+    },
+    "dlinear": {
+      "epochs": 20,
+      "patience": 3,
+      "schedule": "type1"
+    },
+    "selection": "Mean best validation loss over all three seeds, separately per dataset and length; ties choose lower LR.",
+    "extended_and_delayed_lr": "Frozen to the baseline validation-selected LR; not retuned for each new schedule.",
+    "test_metric": "Full test set, element-weighted MSE/MAE, streaming float64 accumulation.",
+    "validation": "Preserve repository validation loader and training behavior, including shuffle/drop_last if present.",
+    "dlinear_variant": "Team paper-era patch, including its original initialization and unused decoder layer.",
+    "failure_policy": "Record failure, continue independent runs, no automatic batch-size/LR/model changes.",
+    "planned_runs": 96,
+    "minimum_vram_gib": 19.0
+  },
+  "hashes": {
+    "data_provider/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "data_provider/data_factory.py": "911f9aab3adfae99f13dcdff162804d8d42de806a0b31aeacfd0aaf2cbf36e94",
+    "data_provider/data_loader.py": "5ad8b4c7ef1c0b4ffa4446d0070a1d23d1f0bf2918dde3b5ae57f5fc91be6523",
+    "exp/exp_basic.py": "6c69badaaf13536a212e2b96975e2d59ebd7b5546550e487ea52249173e10afe",
+    "exp/exp_main.py": "796c4d53f1b27716b514215bd24f9e799aa27b940760ad826bcaa7f076f48ece",
+    "exp/exp_stat.py": "a0ab560b484930af24f963ef853816f49519b17d4e5601f5015d43574100cf2a",
+    "layers/AutoCorrelation.py": "13c2be7df57bf7b83b165ab57f4349627b66d7ceb2cb832287fced75230bf35d",
+    "layers/Autoformer_EncDec.py": "512a01144804da2a64ade5c1e687b624a0257238da18ea02af0720479ea216e2",
+    "layers/Embed.py": "3743a14dd505f9caafb512727b10bec2d4a84d84cacc6f8936f33a5071e2a0a2",
+    "layers/SelfAttention_Family.py": "0f6914264a4289b1260beb76382e8a75973b542ff6a27ba8482ac7c07678fc80",
+    "layers/Transformer_EncDec.py": "b543702cf5764d678be8d8a68d878853af022e7b55ce812d941f81b8bc6a68b6",
+    "models/Autoformer.py": "69571eb9f31cec3620c3f72b841a3029d8bd6715083c0a54a6d44e6072390378",
+    "models/DLinear.py": "792f758a89b0a2d2ed2653712959aea53eae53c71909038419c46c1e994f3e7a",
+    "models/Informer.py": "5ceb024cfddb28385290bf7b3b0e8aeaeddf4aa038b8b38f336390e79223e66b",
+    "models/Linear.py": "1c583fb30ecbeb82e27926d886088543b6cd3b0b911c56bd0a5ff97d78f53142",
+    "models/NLinear.py": "cabdcf5ac2658faa45b8887846182d222eb0a98c42059079c533df0fe689d879",
+    "models/Stat_models.py": "af2d0c157b060d7c1a63888f44604f570baeb5acddfe4b3adbdbd9420d97c8a0",
+    "models/Transformer.py": "1992582506150fa03cb56aeb92d9af5b78e254c3faee81cf3ef3cc6c6fdfc20a",
+    "run_longExp.py": "e4c262e36dbea272d9f3e3c8b4b1f9af7fb53bd828e037bc24c4cf5d04c8d9ae",
+    "utils/masking.py": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+    "utils/metrics.py": "9d61cbf6239d2749f7640eff9fa80e66a17dbbea1881b919c4375b126195294d",
+    "utils/timefeatures.py": "2ad031a425f6f02b88db1918333a30937e41b18f435df90e6bcbb6470427221b",
+    "utils/tools.py": "c62ae3c4e4278381093cecc1fe1ebad6b94da8e4d11c61c16057d7b0f374fc39",
+    "batch_runner": "3a08289f174ace9453c87d7ad7388fc381623374a227eae49201491ae4012f14",
+    "dataset/ETTh1.csv": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+    "dataset/electricity.csv": "7e45845d54c5219bad0ae6bc1b5316cf8ff9cead5d33fa998a5a51c2e4a497ad"
+  },
+  "dataset_directory": "/workspace/FinalProject/code/dataset"
+}

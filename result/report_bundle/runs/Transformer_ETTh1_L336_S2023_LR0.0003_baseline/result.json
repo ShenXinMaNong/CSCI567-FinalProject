@@ -1,0 +1,115 @@
+{
+  "best_val": 1.5081599,
+  "best_epoch": 5,
+  "epochs_run": 8,
+  "mse": 1.1746271664818988,
+  "mae": 0.8628127298016389,
+  "validation_history": [
+    [
+      1,
+      1.6172789
+    ],
+    [
+      2,
+      1.5206871
+    ],
+    [
+      3,
+      1.526614
+    ],
+    [
+      4,
+      1.5146922
+    ],
+    [
+      5,
+      1.5081599
+    ],
+    [
+      6,
+      1.5148512
+    ],
+    [
+      7,
+      1.5197488
+    ],
+    [
+      8,
+      1.5157292
+    ]
+  ],
+  "args": {
+    "seed": 2023,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "leonard-lr-sweep-OmiQ4H_L336_S2023_LR0.0003",
+    "model": "Transformer",
+    "data": "ETTh1",
+    "root_path": "./dataset/",
+    "data_path": "ETTh1.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2023_LR0.0003/checkpoints",
+    "seq_len": 336,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 7,
+    "dec_in": 7,
+    "c_out": 7,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 10,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 0.0003,
+    "des": "lr_sweep",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 7585,
+    "val": 2161,
+    "test": 2161
+  },
+  "config": {
+    "model": "Transformer",
+    "dataset": "ETTh1",
+    "length": 336,
+    "seed": 2023,
+    "lr": 0.0003,
+    "arm": "baseline",
+    "epochs": 10,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "legacy_log",
+  "log_path": "/workspace/experiments/ltsf-final-v1/legacy_logs/Transformer_ETTh1_L336_S2023_LR0.0003_baseline.log",
+  "legacy_log_sha256": "dc0ce1223692687f5bd88699daeca71ed32cd640a53e0d98876f281822e84f45",
+  "seconds": null,
+  "hardware": "Not recorded in legacy log",
+  "provenance_note": "Final metrics observed; historical exit code, code/data hashes and metric implementation are not independently verifiable.",
+  "original_log_path": "/workspace/experiments/leonard-lr-sweep-OmiQ4H/L336_S2023_LR0.0003/train.log"
+}

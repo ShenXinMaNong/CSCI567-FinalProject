@@ -1,0 +1,171 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='ltsf-final-v1_Transformer_ETTh1_L336_S2021_LR3e-05_delayed', model='Transformer', data='ETTh1', root_path='/workspace/FinalProject/code/dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2021_LR3e-05_delayed/attempt-001/checkpoints', seq_len=336, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=20, batch_size=32, patience=20, learning_rate=3e-05, des='delayed', loss='mse', lradj='4', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : ltsf-final-v1_Transformer_ETTh1_L336_S2021_LR3e-05_delayed_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_delayed_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7585
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.5456656
+	speed: 0.1246s/iter; left time: 578.1520s
+	iters: 200, epoch: 1 | loss: 0.5094359
+	speed: 0.0996s/iter; left time: 452.3126s
+Epoch: 1 cost time: 24.74689793586731
+Epoch: 1, Steps: 237 | Train Loss: 0.5556461 Vali Loss: 1.6749479 Test Loss: 1.3244230
+Validation loss decreased (inf --> 1.674948).  Saving model ...
+Updating learning rate to 3e-05
+	iters: 100, epoch: 2 | loss: 0.4203587
+	speed: 0.2023s/iter; left time: 890.9044s
+	iters: 200, epoch: 2 | loss: 0.3546081
+	speed: 0.0992s/iter; left time: 426.8862s
+Epoch: 2 cost time: 23.93213391304016
+Epoch: 2, Steps: 237 | Train Loss: 0.4050344 Vali Loss: 1.4661280 Test Loss: 1.2160277
+Validation loss decreased (1.674948 --> 1.466128).  Saving model ...
+Updating learning rate to 3e-05
+	iters: 100, epoch: 3 | loss: 0.3149021
+	speed: 0.2087s/iter; left time: 869.8444s
+	iters: 200, epoch: 3 | loss: 0.3061166
+	speed: 0.0991s/iter; left time: 403.0347s
+Epoch: 3 cost time: 23.777140140533447
+Epoch: 3, Steps: 237 | Train Loss: 0.3108407 Vali Loss: 1.4415783 Test Loss: 1.1727155
+Validation loss decreased (1.466128 --> 1.441578).  Saving model ...
+Updating learning rate to 3e-05
+	iters: 100, epoch: 4 | loss: 0.2803581
+	speed: 0.2089s/iter; left time: 820.8691s
+	iters: 200, epoch: 4 | loss: 0.2833903
+	speed: 0.1015s/iter; left time: 388.9136s
+Epoch: 4 cost time: 24.24197006225586
+Epoch: 4, Steps: 237 | Train Loss: 0.2830792 Vali Loss: 1.4622065 Test Loss: 1.1475611
+EarlyStopping counter: 1 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 5 | loss: 0.2606596
+	speed: 0.2135s/iter; left time: 788.2814s
+	iters: 200, epoch: 5 | loss: 0.2674777
+	speed: 0.1001s/iter; left time: 359.7371s
+Epoch: 5 cost time: 24.09924054145813
+Epoch: 5, Steps: 237 | Train Loss: 0.2651708 Vali Loss: 1.4754143 Test Loss: 1.2067360
+EarlyStopping counter: 2 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 6 | loss: 0.2727532
+	speed: 0.2064s/iter; left time: 713.3009s
+	iters: 200, epoch: 6 | loss: 0.2385277
+	speed: 0.0963s/iter; left time: 323.0315s
+Epoch: 6 cost time: 23.230886697769165
+Epoch: 6, Steps: 237 | Train Loss: 0.2514265 Vali Loss: 1.4781412 Test Loss: 1.2569911
+EarlyStopping counter: 3 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 7 | loss: 0.2386044
+	speed: 0.2126s/iter; left time: 684.3003s
+	iters: 200, epoch: 7 | loss: 0.2275015
+	speed: 0.1004s/iter; left time: 313.1734s
+Epoch: 7 cost time: 24.345792055130005
+Epoch: 7, Steps: 237 | Train Loss: 0.2393356 Vali Loss: 1.5007073 Test Loss: 1.3525360
+EarlyStopping counter: 4 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 8 | loss: 0.2323751
+	speed: 0.2156s/iter; left time: 642.9231s
+	iters: 200, epoch: 8 | loss: 0.2172448
+	speed: 0.1002s/iter; left time: 288.9040s
+Epoch: 8 cost time: 24.286868572235107
+Epoch: 8, Steps: 237 | Train Loss: 0.2269244 Vali Loss: 1.4993441 Test Loss: 1.4752103
+EarlyStopping counter: 5 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 9 | loss: 0.2195822
+	speed: 0.2087s/iter; left time: 572.9866s
+	iters: 200, epoch: 9 | loss: 0.2110711
+	speed: 0.1004s/iter; left time: 265.6728s
+Epoch: 9 cost time: 24.028498649597168
+Epoch: 9, Steps: 237 | Train Loss: 0.2147624 Vali Loss: 1.4941305 Test Loss: 1.4960684
+EarlyStopping counter: 6 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 10 | loss: 0.2095762
+	speed: 0.2111s/iter; left time: 529.5545s
+	iters: 200, epoch: 10 | loss: 0.2036789
+	speed: 0.1006s/iter; left time: 242.2686s
+Epoch: 10 cost time: 24.38687252998352
+Epoch: 10, Steps: 237 | Train Loss: 0.2058813 Vali Loss: 1.5099405 Test Loss: 1.5231726
+EarlyStopping counter: 7 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 11 | loss: 0.2038136
+	speed: 0.2088s/iter; left time: 474.2273s
+	iters: 200, epoch: 11 | loss: 0.1945290
+	speed: 0.1014s/iter; left time: 220.0832s
+Epoch: 11 cost time: 24.268802881240845
+Epoch: 11, Steps: 237 | Train Loss: 0.1973148 Vali Loss: 1.5281936 Test Loss: 1.5253190
+EarlyStopping counter: 8 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 12 | loss: 0.1931260
+	speed: 0.2180s/iter; left time: 443.4086s
+	iters: 200, epoch: 12 | loss: 0.1853027
+	speed: 0.1024s/iter; left time: 197.9501s
+Epoch: 12 cost time: 24.68611192703247
+Epoch: 12, Steps: 237 | Train Loss: 0.1899532 Vali Loss: 1.5286177 Test Loss: 1.5298598
+EarlyStopping counter: 9 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 13 | loss: 0.1820368
+	speed: 0.2184s/iter; left time: 392.4018s
+	iters: 200, epoch: 13 | loss: 0.1825992
+	speed: 0.1016s/iter; left time: 172.3608s
+Epoch: 13 cost time: 24.45155930519104
+Epoch: 13, Steps: 237 | Train Loss: 0.1835895 Vali Loss: 1.5206677 Test Loss: 1.5318228
+EarlyStopping counter: 10 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 14 | loss: 0.1766527
+	speed: 0.2109s/iter; left time: 328.9314s
+	iters: 200, epoch: 14 | loss: 0.1753942
+	speed: 0.1000s/iter; left time: 145.9807s
+Epoch: 14 cost time: 24.050328016281128
+Epoch: 14, Steps: 237 | Train Loss: 0.1776974 Vali Loss: 1.5585871 Test Loss: 1.5677140
+EarlyStopping counter: 11 out of 20
+Updating learning rate to 3e-05
+	iters: 100, epoch: 15 | loss: 0.1812227
+	speed: 0.2030s/iter; left time: 268.6346s
+	iters: 200, epoch: 15 | loss: 0.1626405
+	speed: 0.0957s/iter; left time: 117.0515s
+Epoch: 15 cost time: 22.826470851898193
+Epoch: 15, Steps: 237 | Train Loss: 0.1721881 Vali Loss: 1.5361290 Test Loss: 1.5584831
+EarlyStopping counter: 12 out of 20
+Updating learning rate to 3e-06
+	iters: 100, epoch: 16 | loss: 0.1645027
+	speed: 0.2062s/iter; left time: 223.8854s
+	iters: 200, epoch: 16 | loss: 0.1707817
+	speed: 0.1002s/iter; left time: 98.8384s
+Epoch: 16 cost time: 24.08622121810913
+Epoch: 16, Steps: 237 | Train Loss: 0.1674270 Vali Loss: 1.5403439 Test Loss: 1.5745945
+EarlyStopping counter: 13 out of 20
+Updating learning rate to 3e-06
+	iters: 100, epoch: 17 | loss: 0.1669157
+	speed: 0.2108s/iter; left time: 178.9668s
+	iters: 200, epoch: 17 | loss: 0.1666365
+	speed: 0.0997s/iter; left time: 74.6841s
+Epoch: 17 cost time: 23.975432634353638
+Epoch: 17, Steps: 237 | Train Loss: 0.1666811 Vali Loss: 1.5425562 Test Loss: 1.5755217
+EarlyStopping counter: 14 out of 20
+Updating learning rate to 3e-06
+	iters: 100, epoch: 18 | loss: 0.1699589
+	speed: 0.2075s/iter; left time: 127.0110s
+	iters: 200, epoch: 18 | loss: 0.1634643
+	speed: 0.0994s/iter; left time: 50.9148s
+Epoch: 18 cost time: 23.867910146713257
+Epoch: 18, Steps: 237 | Train Loss: 0.1660928 Vali Loss: 1.5402540 Test Loss: 1.5688211
+EarlyStopping counter: 15 out of 20
+Updating learning rate to 3e-06
+	iters: 100, epoch: 19 | loss: 0.1665452
+	speed: 0.2011s/iter; left time: 75.4108s
+	iters: 200, epoch: 19 | loss: 0.1638760
+	speed: 0.0945s/iter; left time: 25.9987s
+Epoch: 19 cost time: 22.69050359725952
+Epoch: 19, Steps: 237 | Train Loss: 0.1653841 Vali Loss: 1.5474583 Test Loss: 1.5746912
+EarlyStopping counter: 16 out of 20
+Updating learning rate to 3e-06
+	iters: 100, epoch: 20 | loss: 0.1601762
+	speed: 0.2031s/iter; left time: 28.0267s
+	iters: 200, epoch: 20 | loss: 0.1687542
+	speed: 0.0949s/iter; left time: 3.6067s
+Epoch: 20 cost time: 22.800419330596924
+Epoch: 20, Steps: 237 | Train Loss: 0.1648243 Vali Loss: 1.5466435 Test Loss: 1.5790883
+EarlyStopping counter: 17 out of 20
+Updating learning rate to 3e-06
+>>>>>>>testing : ltsf-final-v1_Transformer_ETTh1_L336_S2021_LR3e-05_delayed_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_delayed_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:1.170056983411862, mae:0.9055545358350787
+FINAL_TEST_SAMPLES=2161 FINAL_TEST_ELEMENTS=10891440

@@ -1,0 +1,176 @@
+Validated 18 legacy logs; rejected 0
+START Transformer_electricity_L336_S2021_LR0.0001_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2021_LR0.0001_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR0.0001_baseline [complete] seconds=1029.1
+SKIP Transformer_ETTh1_L336_S2021_LR0.0001_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2021_LR0.0003_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2021_LR3e-05_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2022_LR0.0001_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2022_LR0.0003_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2022_LR3e-05_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2023_LR0.0001_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2023_LR0.0003_baseline [complete]
+SKIP Transformer_ETTh1_L336_S2023_LR3e-05_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2021_LR0.0001_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2021_LR0.0003_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2021_LR3e-05_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2022_LR0.0001_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2022_LR0.0003_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2022_LR3e-05_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2023_LR0.0001_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2023_LR0.0003_baseline [complete]
+SKIP Transformer_ETTh1_L96_S2023_LR3e-05_baseline [complete]
+START Transformer_electricity_L336_S2021_LR0.0003_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2021_LR0.0003_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR0.0003_baseline [complete] seconds=523.7
+START Transformer_electricity_L336_S2021_LR3e-05_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2021_LR3e-05_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR3e-05_baseline [complete] seconds=1028.1
+START Transformer_electricity_L336_S2022_LR0.0001_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2022_LR0.0001_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR0.0001_baseline [complete] seconds=628.1
+START Transformer_electricity_L336_S2022_LR0.0003_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2022_LR0.0003_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR0.0003_baseline [complete] seconds=426.4
+START Transformer_electricity_L336_S2022_LR3e-05_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2022_LR3e-05_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR3e-05_baseline [complete] seconds=1028.3
+START Transformer_electricity_L336_S2023_LR0.0001_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2023_LR0.0001_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR0.0001_baseline [complete] seconds=929.1
+START Transformer_electricity_L336_S2023_LR0.0003_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2023_LR0.0003_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR0.0003_baseline [complete] seconds=1033.3
+START Transformer_electricity_L336_S2023_LR3e-05_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2023_LR3e-05_baseline/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR3e-05_baseline [complete] seconds=929.0
+START Transformer_electricity_L96_S2021_LR0.0001_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR0.0001_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR0.0001_baseline [complete] seconds=821.2
+START Transformer_electricity_L96_S2021_LR0.0003_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR0.0003_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR0.0003_baseline [complete] seconds=502.6
+START Transformer_electricity_L96_S2021_LR3e-05_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR3e-05_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR3e-05_baseline [complete] seconds=833.2
+START Transformer_electricity_L96_S2022_LR0.0001_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2022_LR0.0001_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR0.0001_baseline [complete] seconds=744.5
+START Transformer_electricity_L96_S2022_LR0.0003_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2022_LR0.0003_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR0.0003_baseline [complete] seconds=341.9
+START Transformer_electricity_L96_S2022_LR3e-05_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2022_LR3e-05_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR3e-05_baseline [complete] seconds=817.1
+START Transformer_electricity_L96_S2023_LR0.0001_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2023_LR0.0001_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR0.0001_baseline [complete] seconds=579.1
+START Transformer_electricity_L96_S2023_LR0.0003_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2023_LR0.0003_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR0.0003_baseline [complete] seconds=421.6
+START Transformer_electricity_L96_S2023_LR3e-05_baseline -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2023_LR3e-05_baseline/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR3e-05_baseline [complete] seconds=824.0
+START Transformer_ETTh1_L96_S2021_LR3e-05_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L96_S2021_LR3e-05_extended/attempt-001/train.log
+END Transformer_ETTh1_L96_S2021_LR3e-05_extended [complete] seconds=473.0
+START Transformer_ETTh1_L96_S2022_LR3e-05_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L96_S2022_LR3e-05_extended/attempt-001/train.log
+END Transformer_ETTh1_L96_S2022_LR3e-05_extended [complete] seconds=507.2
+START Transformer_ETTh1_L96_S2023_LR3e-05_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L96_S2023_LR3e-05_extended/attempt-001/train.log
+END Transformer_ETTh1_L96_S2023_LR3e-05_extended [complete] seconds=470.9
+START Transformer_ETTh1_L96_S2021_LR3e-05_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L96_S2021_LR3e-05_delayed/attempt-001/train.log
+END Transformer_ETTh1_L96_S2021_LR3e-05_delayed [complete] seconds=497.4
+START Transformer_ETTh1_L96_S2022_LR3e-05_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L96_S2022_LR3e-05_delayed/attempt-001/train.log
+END Transformer_ETTh1_L96_S2022_LR3e-05_delayed [complete] seconds=488.6
+START Transformer_ETTh1_L96_S2023_LR3e-05_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L96_S2023_LR3e-05_delayed/attempt-001/train.log
+END Transformer_ETTh1_L96_S2023_LR3e-05_delayed [complete] seconds=479.6
+START Transformer_ETTh1_L336_S2021_LR3e-05_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2021_LR3e-05_extended/attempt-001/train.log
+END Transformer_ETTh1_L336_S2021_LR3e-05_extended [complete] seconds=628.8
+START Transformer_ETTh1_L336_S2022_LR3e-05_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2022_LR3e-05_extended/attempt-001/train.log
+END Transformer_ETTh1_L336_S2022_LR3e-05_extended [complete] seconds=629.2
+START Transformer_ETTh1_L336_S2023_LR3e-05_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2023_LR3e-05_extended/attempt-001/train.log
+END Transformer_ETTh1_L336_S2023_LR3e-05_extended [complete] seconds=624.8
+START Transformer_ETTh1_L336_S2021_LR3e-05_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2021_LR3e-05_delayed/attempt-001/train.log
+END Transformer_ETTh1_L336_S2021_LR3e-05_delayed [complete] seconds=629.1
+START Transformer_ETTh1_L336_S2022_LR3e-05_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2022_LR3e-05_delayed/attempt-001/train.log
+END Transformer_ETTh1_L336_S2022_LR3e-05_delayed [complete] seconds=627.4
+START Transformer_ETTh1_L336_S2023_LR3e-05_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_ETTh1_L336_S2023_LR3e-05_delayed/attempt-001/train.log
+END Transformer_ETTh1_L336_S2023_LR3e-05_delayed [complete] seconds=629.9
+START Transformer_electricity_L96_S2021_LR0.0003_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR0.0003_extended/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR0.0003_extended [complete] seconds=1626.4
+START Transformer_electricity_L96_S2022_LR0.0003_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2022_LR0.0003_extended/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR0.0003_extended [complete] seconds=1639.6
+START Transformer_electricity_L96_S2023_LR0.0003_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2023_LR0.0003_extended/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR0.0003_extended [complete] seconds=1633.9
+START Transformer_electricity_L96_S2021_LR0.0003_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR0.0003_delayed/attempt-001/train.log
+END Transformer_electricity_L96_S2021_LR0.0003_delayed [complete] seconds=1621.2
+START Transformer_electricity_L96_S2022_LR0.0003_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2022_LR0.0003_delayed/attempt-001/train.log
+END Transformer_electricity_L96_S2022_LR0.0003_delayed [complete] seconds=1620.1
+START Transformer_electricity_L96_S2023_LR0.0003_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2023_LR0.0003_delayed/attempt-001/train.log
+END Transformer_electricity_L96_S2023_LR0.0003_delayed [complete] seconds=1629.3
+START Transformer_electricity_L336_S2021_LR0.0003_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2021_LR0.0003_extended/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR0.0003_extended [complete] seconds=2035.6
+START Transformer_electricity_L336_S2022_LR0.0003_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2022_LR0.0003_extended/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR0.0003_extended [complete] seconds=2035.9
+START Transformer_electricity_L336_S2023_LR0.0003_extended -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2023_LR0.0003_extended/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR0.0003_extended [complete] seconds=2047.6
+START Transformer_electricity_L336_S2021_LR0.0003_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2021_LR0.0003_delayed/attempt-001/train.log
+END Transformer_electricity_L336_S2021_LR0.0003_delayed [complete] seconds=2036.9
+START Transformer_electricity_L336_S2022_LR0.0003_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2022_LR0.0003_delayed/attempt-001/train.log
+END Transformer_electricity_L336_S2022_LR0.0003_delayed [complete] seconds=2045.1
+START Transformer_electricity_L336_S2023_LR0.0003_delayed -> /workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L336_S2023_LR0.0003_delayed/attempt-001/train.log
+END Transformer_electricity_L336_S2023_LR0.0003_delayed [complete] seconds=2068.1
+START DLinear_ETTh1_L96_S2021_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2021_LR0.001_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2021_LR0.001_control [complete] seconds=26.6
+START DLinear_ETTh1_L96_S2022_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2022_LR0.001_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2022_LR0.001_control [complete] seconds=32.8
+START DLinear_ETTh1_L96_S2023_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2023_LR0.001_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2023_LR0.001_control [complete] seconds=31.0
+START DLinear_ETTh1_L96_S2021_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2021_LR0.005_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2021_LR0.005_control [complete] seconds=26.1
+START DLinear_ETTh1_L96_S2022_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2022_LR0.005_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2022_LR0.005_control [complete] seconds=27.3
+START DLinear_ETTh1_L96_S2023_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2023_LR0.005_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2023_LR0.005_control [complete] seconds=42.9
+START DLinear_ETTh1_L96_S2021_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2021_LR0.01_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2021_LR0.01_control [complete] seconds=47.5
+START DLinear_ETTh1_L96_S2022_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2022_LR0.01_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2022_LR0.01_control [complete] seconds=29.1
+START DLinear_ETTh1_L96_S2023_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2023_LR0.01_control/attempt-001/train.log
+END DLinear_ETTh1_L96_S2023_LR0.01_control [complete] seconds=47.1
+START DLinear_ETTh1_L336_S2021_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2021_LR0.001_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2021_LR0.001_control [complete] seconds=50.5
+START DLinear_ETTh1_L336_S2022_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2022_LR0.001_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2022_LR0.001_control [complete] seconds=27.8
+START DLinear_ETTh1_L336_S2023_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2023_LR0.001_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2023_LR0.001_control [complete] seconds=40.0
+START DLinear_ETTh1_L336_S2021_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2021_LR0.005_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2021_LR0.005_control [complete] seconds=63.4
+START DLinear_ETTh1_L336_S2022_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2022_LR0.005_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2022_LR0.005_control [complete] seconds=64.4
+START DLinear_ETTh1_L336_S2023_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2023_LR0.005_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2023_LR0.005_control [complete] seconds=67.6
+START DLinear_ETTh1_L336_S2021_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2021_LR0.01_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2021_LR0.01_control [complete] seconds=68.0
+START DLinear_ETTh1_L336_S2022_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2022_LR0.01_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2022_LR0.01_control [complete] seconds=62.1
+START DLinear_ETTh1_L336_S2023_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L336_S2023_LR0.01_control/attempt-001/train.log
+END DLinear_ETTh1_L336_S2023_LR0.01_control [complete] seconds=65.2
+START DLinear_electricity_L96_S2021_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2021_LR0.001_control/attempt-001/train.log
+END DLinear_electricity_L96_S2021_LR0.001_control [complete] seconds=436.2
+START DLinear_electricity_L96_S2022_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2022_LR0.001_control/attempt-001/train.log
+END DLinear_electricity_L96_S2022_LR0.001_control [complete] seconds=441.6
+START DLinear_electricity_L96_S2023_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2023_LR0.001_control/attempt-001/train.log
+END DLinear_electricity_L96_S2023_LR0.001_control [complete] seconds=333.5
+START DLinear_electricity_L96_S2021_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2021_LR0.005_control/attempt-001/train.log
+END DLinear_electricity_L96_S2021_LR0.005_control [complete] seconds=650.1
+START DLinear_electricity_L96_S2022_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2022_LR0.005_control/attempt-001/train.log
+END DLinear_electricity_L96_S2022_LR0.005_control [complete] seconds=925.1
+START DLinear_electricity_L96_S2023_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2023_LR0.005_control/attempt-001/train.log
+END DLinear_electricity_L96_S2023_LR0.005_control [complete] seconds=596.2
+START DLinear_electricity_L96_S2021_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2021_LR0.01_control/attempt-001/train.log
+END DLinear_electricity_L96_S2021_LR0.01_control [complete] seconds=1067.6
+START DLinear_electricity_L96_S2022_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2022_LR0.01_control/attempt-001/train.log
+END DLinear_electricity_L96_S2022_LR0.01_control [complete] seconds=856.0
+START DLinear_electricity_L96_S2023_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L96_S2023_LR0.01_control/attempt-001/train.log
+END DLinear_electricity_L96_S2023_LR0.01_control [complete] seconds=602.0
+START DLinear_electricity_L336_S2021_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2021_LR0.001_control/attempt-001/train.log
+END DLinear_electricity_L336_S2021_LR0.001_control [complete] seconds=792.8
+START DLinear_electricity_L336_S2022_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2022_LR0.001_control/attempt-001/train.log
+END DLinear_electricity_L336_S2022_LR0.001_control [complete] seconds=695.9
+START DLinear_electricity_L336_S2023_LR0.001_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2023_LR0.001_control/attempt-001/train.log
+END DLinear_electricity_L336_S2023_LR0.001_control [complete] seconds=695.6
+START DLinear_electricity_L336_S2021_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2021_LR0.005_control/attempt-001/train.log
+END DLinear_electricity_L336_S2021_LR0.005_control [complete] seconds=803.8
+START DLinear_electricity_L336_S2022_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2022_LR0.005_control/attempt-001/train.log
+END DLinear_electricity_L336_S2022_LR0.005_control [complete] seconds=638.2
+START DLinear_electricity_L336_S2023_LR0.005_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2023_LR0.005_control/attempt-001/train.log
+END DLinear_electricity_L336_S2023_LR0.005_control [complete] seconds=884.2
+START DLinear_electricity_L336_S2021_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2021_LR0.01_control/attempt-001/train.log
+END DLinear_electricity_L336_S2021_LR0.01_control [complete] seconds=938.4
+START DLinear_electricity_L336_S2022_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2022_LR0.01_control/attempt-001/train.log
+END DLinear_electricity_L336_S2022_LR0.01_control [complete] seconds=1311.3
+START DLinear_electricity_L336_S2023_LR0.01_control -> /workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2023_LR0.01_control/attempt-001/train.log
+END DLinear_electricity_L336_S2023_LR0.01_control [complete] seconds=686.7
+COMPLETE: 96/96 complete; report: /workspace/experiments/ltsf-final-v1/REPORT_RESULTS.md

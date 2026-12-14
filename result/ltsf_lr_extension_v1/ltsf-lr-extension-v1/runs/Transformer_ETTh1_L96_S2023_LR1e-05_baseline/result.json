@@ -1,0 +1,97 @@
+{
+  "config": {
+    "model": "Transformer",
+    "dataset": "ETTh1",
+    "length": 96,
+    "seed": 2023,
+    "lr": 1e-05,
+    "arm": "baseline",
+    "epochs": 10,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L96_S2023_LR1e-05_baseline/attempt-001/train.log",
+  "seconds": 108.428140955,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 1.5853689,
+  "best_epoch": 1,
+  "epochs_run": 4,
+  "mse": 1.2333095726833254,
+  "mae": 0.9088339286254453,
+  "validation_history": [
+    [
+      1,
+      1.5853689
+    ],
+    [
+      2,
+      1.6702765
+    ],
+    [
+      3,
+      1.6591911
+    ],
+    [
+      4,
+      1.6623884
+    ]
+  ],
+  "args": {
+    "seed": 2023,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-lr-extension-v1_Transformer_ETTh1_L96_S2023_LR1e-05_baseline",
+    "model": "Transformer",
+    "data": "ETTh1",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "ETTh1.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-lr-extension-v1/runs/Transformer_ETTh1_L96_S2023_LR1e-05_baseline/attempt-001/checkpoints",
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 7,
+    "dec_in": 7,
+    "c_out": 7,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 10,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 1e-05,
+    "des": "baseline",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 7825,
+    "val": 2161,
+    "test": 2161
+  }
+}

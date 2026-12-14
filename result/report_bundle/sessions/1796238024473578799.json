@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-02T19:00:24.473584+00:00",
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.14.0+cu132",
+  "numpy": "2.3.5",
+  "repo": "/workspace/FinalProject/code/LTSF-Linear"
+}

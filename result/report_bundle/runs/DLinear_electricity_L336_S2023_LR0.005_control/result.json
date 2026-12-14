@@ -1,0 +1,137 @@
+{
+  "config": {
+    "model": "DLinear",
+    "dataset": "electricity",
+    "length": 336,
+    "seed": 2023,
+    "lr": 0.005,
+    "arm": "control",
+    "epochs": 20,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2023_LR0.005_control/attempt-001/train.log",
+  "seconds": 884.2136312869989,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 0.1716102,
+  "best_epoch": 11,
+  "epochs_run": 14,
+  "mse": 0.2034616343334069,
+  "mae": 0.3005226273935952,
+  "validation_history": [
+    [
+      1,
+      0.1795813
+    ],
+    [
+      2,
+      0.186065
+    ],
+    [
+      3,
+      0.1787668
+    ],
+    [
+      4,
+      0.1750635
+    ],
+    [
+      5,
+      0.1741047
+    ],
+    [
+      6,
+      0.1737617
+    ],
+    [
+      7,
+      0.1723887
+    ],
+    [
+      8,
+      0.1716759
+    ],
+    [
+      9,
+      0.1719247
+    ],
+    [
+      10,
+      0.1718573
+    ],
+    [
+      11,
+      0.1716102
+    ],
+    [
+      12,
+      0.1716654
+    ],
+    [
+      13,
+      0.1717373
+    ],
+    [
+      14,
+      0.1717717
+    ]
+  ],
+  "args": {
+    "seed": 2023,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-final-v1_DLinear_electricity_L336_S2023_LR0.005_control",
+    "model": "DLinear",
+    "data": "custom",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "electricity.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-final-v1/runs/DLinear_electricity_L336_S2023_LR0.005_control/attempt-001/checkpoints",
+    "seq_len": 336,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 321,
+    "dec_in": 321,
+    "c_out": 321,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 20,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 0.005,
+    "des": "control",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 17357,
+    "val": 1913,
+    "test": 4541
+  }
+}

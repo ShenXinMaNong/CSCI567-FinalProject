@@ -1,0 +1,43 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='ltsf-final-v1_DLinear_ETTh1_L96_S2021_LR0.001_control', model='DLinear', data='ETTh1', root_path='/workspace/FinalProject/code/dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2021_LR0.001_control/attempt-001/checkpoints', seq_len=96, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=20, batch_size=32, patience=3, learning_rate=0.001, des='control', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : ltsf-final-v1_DLinear_ETTh1_L96_S2021_LR0.001_control_DLinear_ETTh1_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_control_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.5486482
+	speed: 0.0258s/iter; left time: 123.1342s
+	iters: 200, epoch: 1 | loss: 0.5196376
+	speed: 0.0089s/iter; left time: 41.4328s
+Epoch: 1 cost time: 2.853569269180298
+Epoch: 1, Steps: 244 | Train Loss: 0.5588145 Vali Loss: 1.2162470 Test Loss: 0.5264683
+Validation loss decreased (inf --> 1.216247).  Saving model ...
+Updating learning rate to 0.001
+	iters: 100, epoch: 2 | loss: 0.5996734
+	speed: 0.0376s/iter; left time: 170.7283s
+	iters: 200, epoch: 2 | loss: 0.4973077
+	speed: 0.0085s/iter; left time: 37.5332s
+Epoch: 2 cost time: 2.328078269958496
+Epoch: 2, Steps: 244 | Train Loss: 0.5460925 Vali Loss: 1.2550422 Test Loss: 0.5103956
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 0.0005
+	iters: 100, epoch: 3 | loss: 0.6036602
+	speed: 0.0372s/iter; left time: 159.6456s
+	iters: 200, epoch: 3 | loss: 0.5151974
+	speed: 0.0095s/iter; left time: 39.8859s
+Epoch: 3 cost time: 2.4513113498687744
+Epoch: 3, Steps: 244 | Train Loss: 0.5428349 Vali Loss: 1.2648302 Test Loss: 0.5048412
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 0.00025
+	iters: 100, epoch: 4 | loss: 0.5165423
+	speed: 0.0383s/iter; left time: 155.0331s
+	iters: 200, epoch: 4 | loss: 0.5532185
+	speed: 0.0080s/iter; left time: 31.7319s
+Epoch: 4 cost time: 2.4554684162139893
+Epoch: 4, Steps: 244 | Train Loss: 0.5414440 Vali Loss: 1.2486809 Test Loss: 0.5084256
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : ltsf-final-v1_DLinear_ETTh1_L96_S2021_LR0.001_control_DLinear_ETTh1_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_control_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:0.525387782639806, mae:0.5196363098124611
+FINAL_TEST_SAMPLES=2161 FINAL_TEST_ELEMENTS=10891440

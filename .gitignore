@@ -12,3 +12,7 @@ code/logs/
 *.log
 *.out
 *.synctex.gz
+# training and console logs under result/ are experiment records, not LaTeX logs
+!result/**/*.log
+# macOS
+.DS_Store

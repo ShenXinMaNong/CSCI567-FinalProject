@@ -1,0 +1,4 @@
+Autoformer electricity L=720 T=720  seconds/epoch=110.11236071586609 mse:0.26283128864893346
+Transformer electricity L=96 T=720  seconds/epoch=49.60855960845947 mse:0.33582031304940474
+Transformer electricity L=720 T=720  seconds/epoch=92.58237099647522 mse:0.34680638506138256
+GRID A100X-20C, 20480 MiB

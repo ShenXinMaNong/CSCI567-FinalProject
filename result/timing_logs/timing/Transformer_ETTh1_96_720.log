@@ -1,0 +1,18 @@
+Args in experiment:
+Namespace(seed=2021, is_training=1, train_only=False, model_id='time_ETTh1_96_720', model='Transformer', data='ETTh1', root_path='./dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/ckpt/', seq_len=96, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=1, batch_size=32, patience=3, learning_rate=0.0001, des='timing', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : time_ETTh1_96_720_Transformer_ETTh1_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.5201505
+	speed: 0.1289s/iter; left time: 18.6958s
+	iters: 200, epoch: 1 | loss: 0.3623667
+	speed: 0.1209s/iter; left time: 5.4408s
+Epoch: 1 cost time: 29.46297788619995
+Epoch: 1, Steps: 244 | Train Loss: 0.4864918 Vali Loss: 1.4611572 Test Loss: 1.1077280
+Validation loss decreased (inf --> 1.461157).  Saving model ...
+Updating learning rate to 0.0001
+>>>>>>>testing : time_ETTh1_96_720_Transformer_ETTh1_ftM_sl96_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_timing_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:1.1056804656982422, mae:0.8541178107261658

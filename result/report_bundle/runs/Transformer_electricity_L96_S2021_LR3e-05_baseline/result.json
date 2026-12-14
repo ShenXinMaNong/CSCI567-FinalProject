@@ -1,0 +1,121 @@
+{
+  "config": {
+    "model": "Transformer",
+    "dataset": "electricity",
+    "length": 96,
+    "seed": 2021,
+    "lr": 3e-05,
+    "arm": "baseline",
+    "epochs": 10,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR3e-05_baseline/attempt-001/train.log",
+  "seconds": 833.1502801839997,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 0.2601863,
+  "best_epoch": 8,
+  "epochs_run": 10,
+  "mse": 0.3221773498932738,
+  "mae": 0.3994215375304507,
+  "validation_history": [
+    [
+      1,
+      0.2841653
+    ],
+    [
+      2,
+      0.2705743
+    ],
+    [
+      3,
+      0.2635219
+    ],
+    [
+      4,
+      0.2630058
+    ],
+    [
+      5,
+      0.2622905
+    ],
+    [
+      6,
+      0.2611385
+    ],
+    [
+      7,
+      0.2607886
+    ],
+    [
+      8,
+      0.2601863
+    ],
+    [
+      9,
+      0.2603169
+    ],
+    [
+      10,
+      0.260323
+    ]
+  ],
+  "args": {
+    "seed": 2021,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-final-v1_Transformer_electricity_L96_S2021_LR3e-05_baseline",
+    "model": "Transformer",
+    "data": "custom",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "electricity.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-final-v1/runs/Transformer_electricity_L96_S2021_LR3e-05_baseline/attempt-001/checkpoints",
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 321,
+    "dec_in": 321,
+    "c_out": 321,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 10,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 3e-05,
+    "des": "baseline",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 17597,
+    "val": 1913,
+    "test": 4541
+  }
+}

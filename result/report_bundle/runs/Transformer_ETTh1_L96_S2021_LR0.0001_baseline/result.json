@@ -1,0 +1,111 @@
+{
+  "best_val": 1.4236903,
+  "best_epoch": 4,
+  "epochs_run": 7,
+  "mse": 1.05533699562454,
+  "mae": 0.8025467081999226,
+  "validation_history": [
+    [
+      1,
+      1.4611598
+    ],
+    [
+      2,
+      1.4376249
+    ],
+    [
+      3,
+      1.4453661
+    ],
+    [
+      4,
+      1.4236903
+    ],
+    [
+      5,
+      1.4268405
+    ],
+    [
+      6,
+      1.4264678
+    ],
+    [
+      7,
+      1.432073
+    ]
+  ],
+  "args": {
+    "seed": 2021,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "leonard-etth1-vbrV9P_L96_T720",
+    "model": "Transformer",
+    "data": "ETTh1",
+    "root_path": "./dataset/",
+    "data_path": "ETTh1.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/leonard-etth1-vbrV9P/checkpoints",
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 7,
+    "dec_in": 7,
+    "c_out": 7,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 10,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 0.0001,
+    "des": "baseline",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 7825,
+    "val": 2161,
+    "test": 2161
+  },
+  "config": {
+    "model": "Transformer",
+    "dataset": "ETTh1",
+    "length": 96,
+    "seed": 2021,
+    "lr": 0.0001,
+    "arm": "baseline",
+    "epochs": 10,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "legacy_log",
+  "log_path": "/workspace/experiments/ltsf-final-v1/legacy_logs/Transformer_ETTh1_L96_S2021_LR0.0001_baseline.log",
+  "legacy_log_sha256": "145f8f24d1126ccebaa637b099dc786e23cb105e39bcd0d4420d02f8b5b87cf4",
+  "seconds": null,
+  "hardware": "Not recorded in legacy log",
+  "provenance_note": "Final metrics observed; historical exit code, code/data hashes and metric implementation are not independently verifiable.",
+  "original_log_path": "/workspace/experiments/leonard-etth1-vbrV9P/train.log"
+}

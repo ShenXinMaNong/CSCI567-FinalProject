@@ -1,0 +1,58 @@
+Args in experiment:
+Namespace(seed=2022, is_training=1, train_only=False, model_id='leonard-baseline-L336-S2022-UChuIA', model='Transformer', data='ETTh1', root_path='./dataset/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='/workspace/experiments/leonard-baseline-L336-S2022-UChuIA/checkpoints', seq_len=336, label_len=48, pred_len=720, individual=False, embed_type=0, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=2048, moving_avg=25, factor=3, distil=True, dropout=0.05, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=2, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='baseline', loss='mse', lradj='type1', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_flop=False)
+Use GPU: cuda:0
+>>>>>>>start training : leonard-baseline-L336-S2022-UChuIA_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_baseline_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7585
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.5016349
+	speed: 0.1137s/iter; left time: 258.1416s
+	iters: 200, epoch: 1 | loss: 0.3502497
+	speed: 0.0974s/iter; left time: 211.5169s
+Epoch: 1 cost time: 23.661380529403687
+Epoch: 1, Steps: 237 | Train Loss: 0.4629433 Vali Loss: 1.4653703 Test Loss: 1.0951433
+Validation loss decreased (inf --> 1.465370).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.2798631
+	speed: 0.1903s/iter; left time: 387.0117s
+	iters: 200, epoch: 2 | loss: 0.2774634
+	speed: 0.0923s/iter; left time: 178.4627s
+Epoch: 2 cost time: 22.130980730056763
+Epoch: 2, Steps: 237 | Train Loss: 0.2863641 Vali Loss: 1.4097654 Test Loss: 1.0140789
+Validation loss decreased (1.465370 --> 1.409765).  Saving model ...
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.2475217
+	speed: 0.1910s/iter; left time: 343.2310s
+	iters: 200, epoch: 3 | loss: 0.2505950
+	speed: 0.0923s/iter; left time: 156.6110s
+Epoch: 3 cost time: 22.173984050750732
+Epoch: 3, Steps: 237 | Train Loss: 0.2527659 Vali Loss: 1.3992440 Test Loss: 1.0496111
+Validation loss decreased (1.409765 --> 1.399244).  Saving model ...
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.2499461
+	speed: 0.1881s/iter; left time: 293.5080s
+	iters: 200, epoch: 4 | loss: 0.2374905
+	speed: 0.0924s/iter; left time: 134.9127s
+Epoch: 4 cost time: 22.101215600967407
+Epoch: 4, Steps: 237 | Train Loss: 0.2392506 Vali Loss: 1.4170128 Test Loss: 1.0490979
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.2267808
+	speed: 0.1867s/iter; left time: 247.0603s
+	iters: 200, epoch: 5 | loss: 0.2221302
+	speed: 0.0923s/iter; left time: 112.8734s
+Epoch: 5 cost time: 22.09892964363098
+Epoch: 5, Steps: 237 | Train Loss: 0.2315020 Vali Loss: 1.4286182 Test Loss: 1.0542841
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.2280420
+	speed: 0.1883s/iter; left time: 204.5307s
+	iters: 200, epoch: 6 | loss: 0.2264281
+	speed: 0.0925s/iter; left time: 91.1843s
+Epoch: 6 cost time: 22.14850091934204
+Epoch: 6, Steps: 237 | Train Loss: 0.2270102 Vali Loss: 1.4425459 Test Loss: 1.0634214
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : leonard-baseline-L336-S2022-UChuIA_Transformer_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_fc3_ebtimeF_dtTrue_baseline_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+mse:1.04642615890773, mae:0.8171901775067296

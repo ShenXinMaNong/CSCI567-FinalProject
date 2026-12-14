@@ -1,0 +1,109 @@
+{
+  "config": {
+    "model": "DLinear",
+    "dataset": "ETTh1",
+    "length": 96,
+    "seed": 2023,
+    "lr": 0.005,
+    "arm": "control",
+    "epochs": 20,
+    "patience": 3,
+    "schedule": "type1"
+  },
+  "status": "complete",
+  "origin": "batch",
+  "log_path": "/workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2023_LR0.005_control/attempt-001/train.log",
+  "seconds": 42.866099058002874,
+  "hardware": "GRID A100X-20C; VRAM=20.00 GiB",
+  "exit_code": 0,
+  "best_val": 1.2412376,
+  "best_epoch": 4,
+  "epochs_run": 7,
+  "mse": 0.5131367006966903,
+  "mae": 0.5076227133344525,
+  "validation_history": [
+    [
+      1,
+      1.269872
+    ],
+    [
+      2,
+      1.300734
+    ],
+    [
+      3,
+      1.2497923
+    ],
+    [
+      4,
+      1.2412376
+    ],
+    [
+      5,
+      1.2476008
+    ],
+    [
+      6,
+      1.2447755
+    ],
+    [
+      7,
+      1.2564794
+    ]
+  ],
+  "args": {
+    "seed": 2023,
+    "is_training": 1,
+    "train_only": false,
+    "model_id": "ltsf-final-v1_DLinear_ETTh1_L96_S2023_LR0.005_control",
+    "model": "DLinear",
+    "data": "ETTh1",
+    "root_path": "/workspace/FinalProject/code/dataset/",
+    "data_path": "ETTh1.csv",
+    "features": "M",
+    "target": "OT",
+    "freq": "h",
+    "checkpoints": "/workspace/experiments/ltsf-final-v1/runs/DLinear_ETTh1_L96_S2023_LR0.005_control/attempt-001/checkpoints",
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 720,
+    "individual": false,
+    "embed_type": 0,
+    "enc_in": 7,
+    "dec_in": 7,
+    "c_out": 7,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 2,
+    "d_layers": 1,
+    "d_ff": 2048,
+    "moving_avg": 25,
+    "factor": 3,
+    "distil": true,
+    "dropout": 0.05,
+    "embed": "timeF",
+    "activation": "gelu",
+    "output_attention": false,
+    "do_predict": false,
+    "num_workers": 2,
+    "itr": 1,
+    "train_epochs": 20,
+    "batch_size": 32,
+    "patience": 3,
+    "learning_rate": 0.005,
+    "des": "control",
+    "loss": "mse",
+    "lradj": "type1",
+    "use_amp": false,
+    "use_gpu": true,
+    "gpu": 0,
+    "use_multi_gpu": false,
+    "devices": "0,1,2,3",
+    "test_flop": false
+  },
+  "counts": {
+    "train": 7825,
+    "val": 2161,
+    "test": 2161
+  }
+}
