@@ -29,7 +29,7 @@ Paper: https://arxiv.org/abs/2205.13504 — Code: https://github.com/cure-lab/LT
 |---|---|---|
 | C1 | Table 2: LTSF-Linear beats FEDformer in most cells by 20–50% (multivariate). | Linear uses **L = 336**, Transformers **L = 96** (App. B.2). What happens at equal L, or at each model's best L? |
 | C2 | Fig. 4: Transformers' MSE "deteriorates or stays stable" as L grows; Linear improves. Traffic + Electricity, T = 720. | Hyperparameters for the Transformers are the L = 96 defaults. Released script hard-codes `--seq_len 96` and trains 1–3 epochs (see `seq_len_bug.md`). |
-| C3 | Table 5: shuffling barely hurts Transformers (Exchange: drop ≈ 0%). Average of 5 runs. | Exchange is nearly a random walk (Repeat ≈ Linear in Table 2), so order carries no information for *any* model there. On ETTh1 full shuffle drops FEDformer 73% and Autoformer 57% — Transformers **do** use order there. |
+| C3 | Table 5: shuffling barely hurts Transformers (Exchange: drop ≈ 0%). Average of 5 runs. | Exchange is nearly a random walk (Repeat ≈ Linear in Table 2), so the useful signal is the last value. That is still order information: Linear relies on it and loses 27–47% when shuffled. The Transformers' Ori. MSE is ~2× Linear's, so they never learned to use the last value, and shuffling has little to remove; this does not by itself implicate attention. On ETTh1 full shuffle drops FEDformer 73% and Autoformer 57% — Transformers **do** use order there. |
 | C4 | Table 4: Informer → Att.-Linear → Embed+Linear → Linear improves monotonically. | Each variant trained with the same defaults and L? |
 | C5 | Table 3: feeding input from 96 steps earlier ("Far") barely changes Transformer error. | Consistent with "model ignores the look-back" but also with "model under-trained at defaults". |
 | C6 | App.: training-data size (Traffic full vs. shortened) does not help Transformers; Table 8 efficiency. | — |
@@ -128,9 +128,11 @@ Does H1 fit every reported result?
 - Table 2: yes — Transformers at L = 96 with defaults are simply weaker models here.
 - Fig. 4: yes — at fixed lr / epochs, longer inputs add optimization difficulty and
   overfitting, so MSE stays flat or rises.
-- Table 5: the Exchange result says nothing about order (no model can use it); the ETTh1
-  Shuf. drops (57–73%) show Transformers do use order. Half-Ex. being small for every
-  model (incl. Linear, 4.8%) means that probe has low power.
+- Table 5: the Exchange result does not isolate attention. The only useful order signal
+  there is the last value, which the Transformers never learned (Ori. MSE ≈ 2× Linear's),
+  so shuffling has little to remove. The ETTh1 Shuf. drops (57–73%) show Transformers do
+  use order. Half-Ex. is small for every model (incl. Linear, 4.8%) because swapping two
+  48-step halves of hourly data keeps the daily phase, so that probe has low power.
 - Table 4: yes — removing capacity reduces overfitting under the same defaults.
 
 **Prediction table** (write before running; do not edit after).
