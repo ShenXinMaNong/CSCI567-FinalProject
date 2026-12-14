@@ -60,7 +60,7 @@ script is actually an L = 96 run (L = 36 for ILI).
   authors answer by pointing to Fig. 4. Nobody has reported the hard-coded value.
 - Cheap test (≈ 2–4 GPU-h): run the script as released for Electricity, T = 720,
   L ∈ {96, 336, 720}; if the three MSEs are identical up to seed noise, the bug is live.
-  Then run the fixed script (`code/patches/Formers_LookBackWindow_fixed.sh`) and
+  Then run the fixed script (`ImplementationCode/code/patches/Formers_LookBackWindow_fixed.sh`) and
   compare against the Fig. 4 curve.
 - Independently of the bug, the script trains for 1–3 epochs on exchange / traffic /
   weather, with hyperparameters that were tuned at L = 96. That is the basis of H1.

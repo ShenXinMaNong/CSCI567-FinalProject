@@ -1,18 +1,23 @@
-# cloned upstream repo (re-create with code/setup.sh)
-code/LTSF-Linear/
+# cloned upstream repo (re-create with ImplementationCode/code/setup.sh)
+ImplementationCode/code/LTSF-Linear/
 # environment and data
-code/.venv/
-code/dataset/
+ImplementationCode/code/.venv/
+ImplementationCode/code/dataset/
 # run artifacts
-code/checkpoints/
-code/results/*/pred.npy
-code/logs/
+ImplementationCode/code/checkpoints/
+ImplementationCode/code/logs/
 # LaTeX build
 *.aux
 *.log
 *.out
 *.synctex.gz
 # training and console logs under result/ are experiment records, not LaTeX logs
-!result/**/*.log
-# macOS
+!ImplementationCode/result/**/*.log
+# the paper's PDF stays local: get it from https://arxiv.org/abs/2205.13504
+ReportDocument/paper/
+# local backups and macOS files
+*.bak
 .DS_Store
+# Python bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,200 @@
+\documentclass{article}
+
+% ---- Template ---------------------------------------------------------------
+% Official NeurIPS 2026 style file (neurips_2026.sty, kept next to this file):
+% single column, 10pt Times on 11pt leading, 5.5in x 9in text block.
+% "preprint" prints the author names and switches off the line numbers.
+% Do not add geometry, \parskip, \baselinestretch or caption settings here:
+% they would override the template.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}  % numeric citations: [1], [2], ...
+\usepackage[preprint]{neurips_2026}
+\makeatletter
+\renewcommand{\@notice}{}  % no "Preprint." footer on page 1: this is a course report
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}             % Times for math as well
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{float}                % [H]: a table is set exactly where it is written, so it stays in its section
+\usepackage[hidelinks]{hyperref}  % keep last (after float), otherwise the table link targets are defined twice
+
+% ---- Numbering --------------------------------------------------------------
+% Our own tables are numbered 1, 2, 3; refer to them with Table~\ref{tab:...}.
+% A table, figure or appendix section of Zeng et al. is always written with its
+% source, e.g. "Table~2 of~\citep{zeng2023}", which prints "Table 2 of [1]".
+
+\newcommand{\ms}[2]{#1\,{\scriptstyle\pm}\,#2}
+\newcommand{\code}[1]{\texttt{#1}}
+\hypersetup{pdftitle={Can Optimization Recover the Value of Longer Histories?},pdfauthor={Kaijie Lai, Leonard Shi, Yongchao Wang, Yunhao Ge}}
+
+\title{Can Optimization Improve\linebreak Longer Histories in LTSF?}
+
+\author{%
+  Kaijie Lai \quad Leonard Shi \quad Yongchao Wang \quad Yunhao Ge \\
+  University of Southern California \qquad CSCI 567
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We examine whether the poor performance of longer histories inputs reported for Transformer forecasters in long time series forecasting tasks. Different from the central claim of the chosen baseline paper, we put forward a alternative hypothesis, attributing the outcome to their optimization setups. Across two datasets (ETTh1 and Electricity), two input lengths, and three seeds, we compare learning-rate selection with longer training epoch and different learning rate decay strategy against DLinear. Tuning improves Transformer accuracy, but longer inputs still do not improve its mean test error for transformer-based model. This weakens our explanation while leaving the paper's proposed architectural mechanism unresolved.
+\end{abstract}
+
+\section{The paper and its central claim}
+In this project, we examined Zeng et al.'s \emph{Are Transformers Effective for Time Series Forecasting?}~\citep{zeng2023} is chosen as the baseline paper. Relevant course topic like Transformer, attention mechanism, model evaluation were covered in the selected article. The paper is focused on the model's capability among the long time series forcasting (LTSF) tasks: given the lst $L$ time steps of a multivariate series (a.k.a, look back window), predict the next $T$ steps, the practical instance including but not limitied financial investment, traffic flow evaluation and energy management. The paper compared 6 transformer-based forecaster (LogTrans, Informer, Autoformer, Pyraformer, FEDformer, vanilla transformer) available at the time of writing with 3 LTSF-linear model(linear, NLinear, DLinear). LTSF-Linear maps the $L$ past values of each variable directly to its $T$ future values, using the same weights for every variable.
+
+The paper put forward the claim that LTSF-Linear model surprisingly outperforms the complex transformer-based LTSF forecasters when the paper was written on the existing 9 benchmarks, and often by a large margin around 20\% - 50\%. As the input of the model which is also called the look back window increased, the mean squareed error(MSE) stay unchanged in transformer-based model and showed a significant reduction in linear models. 
+
+The article attributed both observation to the self-attention module in transformer-based models, which is permutation-invariant: without extra information, it treats its input as a set rather than a sequence. The nature of self-attention inevitably lose temporal information and perform not good as the look back window of the input data enlarged and instead overfit its noise.
+
+\section{The evidence and its weak points}
+Table~2 of~\citep{zeng2023} showed the overall performance for 6 transformer-based forecaster and 3 LTSF-Linear model on 9 benchmarks with different forecasting horizon $T$. Among 3 LTSF-Linear variants, the model with best performance attains lower MSE than all the 6 transformer variants on 9 benchmarks. In the experiment of Table~2 of~\citep{zeng2023}, two families were compared at the look back window $L = 96$ for transformers and 
+$L = 336$ for linear models. Nevertheless the Appendix~B.2 of~\citep{zeng2023} explained that linear model might underfit in short input and the transformer tends to overfit for a long input, so two families were tested under different look back window size. The comparison therefore is not made at a matched window.
+
+Two experiments were made to analyze the result. Fig.~4 of~\citep{zeng2023} presented a look-back window experiment, which compared models' MSE over look back window from 24 to 720 and forecast $T = 720$ steps on the Traffic and Electricity dataset. The result showed that transformers' error stayed stable and LSTF-Linear falled with the look back window size enlarged. So the author concluded that those variants of transformers tend to give up extracting temporal information and overfit the noise when given a longer input. However, according to Appendix~B.2 of~\citep{zeng2023}, the paper stated that all transformer models were trained with their default hyper-parameters and there was no tuning for different window sizes. The training setup never changed. The paper's own diagnosis is overfitting. A setup chosen for $L = 96$ may not suit for $L = 720$, so the figure is ambiguous about whether the overfitting comes from self-attention module or from the hyperparameter setup. In addition, for short input windows like $L <= 72$, FEDformer has a lower error than every linear model on both datasets and FEDformer and the linear models were nearly level at $L = 96$ (about 0.64 on Traffic and 0.24 on Electricity). The linear advantage appears only at long windows.
+
+The paper's second argument attributed the cause to the self-attention module in transformer, which is permutation-invariant and the positional encoding preserve only some ordering information, so it is still inevitable to lose temporal information. In Table~5 of~\citep{zeng2023}, the result comes from the experiment that shuffles the input to those models (linear, Autoformer, FEDformer, Informer). On a dataset called Exchange-Rate, shuffling changes the transformer's average MSE by at most $1.12\%$ but raises linear model's MSE by around $30\%$. On Exchange-Rate dataset, a Repeat model, which copies the last input value as prediction, matches DLinear and outperforms all transformer-based methods. It indicated that for this dataset, most of the predictable signal is thus the last value and knowing which value is last is part of ordering information. The transformer forecast worse than simply repeat the last value indicates that they make little use of it. On another dataset ETTh1, shuffling raises FEDformer's and Autoformer's error by $73\%$ and $57\%$, close to linear model. The paper attributes this result to their time series inductive bias, Autoformer and FEDformer both replace self-attention module with either auto-correction or Fourier-enhanced block. Informer, the model in Table~5 of~\citep{zeng2023} closest to standard self-attention, barely reacts to shuffling,  but its unshuffled error is already 2.5--5.2 times Linear's, the same pattern as on Exchange-Rate. Its insensitivity comes with a high error, so Table~5 of~\citep{zeng2023} cannot tell whether the reason is because of transformer's architecture or the model is simply never learned. And no vanilla transformer is tested under this experiment.
+
+Table~4 of~\citep{zeng2023} turns Informer model into a linear by replacing the self-attention layer, discard other auxiliary designs like FFN gradually. Those change also affects the model's structure, while training setup stays fixed. The paper states taht using too many parameters will even cause overfitting, which partially explain why LTSF-Linear performs better than transformer methods, so the gains may come from lower capacity rather than form removing attention.
+
+In short, every experiment trains the transformer with one fixed set of default hyper-parameters, and some experiments fix $L = 96$. THe paper's own diagnosis about overfitting on long inputs may depend on the training setup, but setup is never varied. 
+
+\section{Alternative hypothesis}
+The transformers in Fig.~4 of~\citep{zeng2023} fail to benefit from a longer look-back window because they are trained with a single setup chosen for $L = 96$, not because self-attention loses temporal information. For the paper, the cause is on the transformer's architecture, self-attention cannot extract temporal patterns form a longer look back window so the model overfits the noise. In our hypothesis, the cause might be affected by the training setup: a learning rate and training epoch that suit $L = 96$ might not suit for an input 3-4 times longer, and a never adjusted setup may overfit or under-train in any form of model. We test different learning rate and training length on the vanilla transformer.
+
+The paper's explanation and our hypothesis predict the same result: as the look back window size $L$ enlarged, the error for transformer-based models stay stable. No evidence in paper could separate both explanation. If the learning rate and training epoch are tuned at both $ L = 96$ and $L = 336$, the alternative hypothesis predicts that the gap between transformer and LSTF-linear narrow for longer history input. The paper's explanation, in which temporal information loss is "inevitable," implies no consistent benefit from the longer window whatever the setup.
+
+If our hypothesis is true, the paper's result still look exactly as reported. Fig.~4 of~\citep{zeng2023} shows that transformers error stays or rises as look back window size increase. Our hypothesis expected exactly this, the setup for transformer family was chosen for $L = 96$, so longer inputs with fixed setup will suffer from overfit or under-trained which affect the MSE or MAE. And in Table~2 of~\citep{zeng2023} transformers are evaluated only at $L = 96$, so they never receive the longer history input as linear model does. Our hypothesis thinks reason is no matched look back windows, which is compatible to the result. The hypothesis is compatible to the result and changes only the reason behind it. 
+
+\section{Experimental design}
+We test the alternative hypothesis on the vanilla Transformer, the only model in Fig.~4 of~\citep{zeng2023} that includes a full self-attention module, at the forecast horizon at $T = 720$, which is consistent with the experiment in Fig.~4 of~\citep{zeng2023}. Two short and long look-back windows ($L = 96$ and $L = 336$) are chosen. The model is trained on ETTh1 and Electricity dataset, which is alse same as the paper. For the linear model, we implement DLinear, which serves as a control and should indicate that the MSE reduces as look-back window enlarged from $L = 96$ to $L = 336$ in our pipeline, as it does in paper. The transformer's architecture keeps the same as the paper's repo stated and all runs use batch size 32 and Adam optimizer. Every condition is run with 3 seeds (2021 - 2023). 
+
+We adjust the learning rate, training epoch and learning rate schedule in the code and change one part of the training setup at a time, and apply each training at look-back window size $T = 96$ and $T = 336$. The Default group utilize a leaning rate $1e - 4$, at most 10 epochs with early-stopping patience 3, and a schedule that halves the learning rate every epoch. The patience is the number of consecutive epochs without a new lowest validation. The checkpoint with the lowest validation loss is used for testing. The Tuned group selects the learning in range \{3e - 5, 1e - 4, 3e - 4\} separately for each dataset and window size. Extended group keeps the best learning rate from Tuned and extends training epoch to 20 epochs with patience 20. The Delayed group give a different learning rate schedule which holds the rate constant for 15 epochs before diveding it by 10 for the rest of training epoch. And for the DLinear, it chooses its learning rate from {0.001, 0.005,0.01} with up to 20 epochs. Table~\ref{tab:arms} in the appendix lists the settings of all groups.
+
+We changed the training pipeline in four ways. First, each condition is run with three seeds rather than once. Second, every choice of hyperparameter is made on validation data, with the lowest validation loss over the three seeds and the checkpoints in each training. Third, every model is scored on the full test set. Fourth, we use DLinear as published since the official implementation changed afterwards. To measure the outcome of different setup, we use $\Delta = MSE(L = 336) - MSE(L = 96)$ to represent if the model attains better performance with different training setup in longer look-back window. A negative $\Delta$ means the longer window helped. 
+
+Table~\ref{tab:pred} lists what each explanation predicts for each comparison. A better performance under the longer input window size with our tuned setup would challenge the paper's claim on the transformer's architecture inability.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Predictions. $\Delta = \mathrm{MSE}(336) - \mathrm{MSE}(96)$; a negative $\Delta$ means the longer window helps.
+  Each ``vs.'' row gives the change in $\Delta$, $\Delta_{\text{after}} - \Delta_{\text{before}}$.}
+  \label{tab:pred}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Comparison & Paper's explanation implies & H1 predicts \\
+    \midrule
+    Default: $\Delta$                                                   & $\approx 0$ or $>0$ & $\approx 0$ or $>0$ \\
+    Tuned vs.\ Default & $\approx 0$         & $<0$ \\
+    Extended vs.\ Tuned                                                 & $\approx 0$         & $<0$ \\
+    Delayed vs.\ Extended                                               & $\approx 0$         & $<0$ \\
+    Gap between best Transformer and DLinear                            & stays            & narrows \\
+    \midrule
+    DLinear: $\Delta$ (control)                                         & $<0$                & $<0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}
+As shown in the table, the DLinear group behaves as in the paper. Changing from $L = 96$ to $L = 336$ lowers its test MSE in all three seeds on both datasets. THe DLinear is also close to the paper's single-run numbers, which the training pipeline can therefore detect the gain from long input.
+
+The transformer does not gain from the longer window in any group. On ETTh1, every group has at least one seed with $\Delta < 0$. And on Electricity, $\Delta$ is positive in all nine seed paires of the Tuned, Extended and Delayed groups. 
+
+DLinear stays for ahead in every groups. At $: = 336$, the MSE is nealy half of the transformer on ETTh1 and $30\%$ lower on Electricity dataset. Tuning the learning rate lowers the Transformer's MSE at both look-back window size, but more at $L = 96$ than at $L = 336$, so $\Delta$ becomes larger (+0.034 on ETTh1, +0.007 on Electricity). And training transformer with longer epoch changes almost nothing. The performance of the transformer shows no better use of the longer window.
+
+The result favor the paper's explenation over our alternative hypothesis. The DLinear control shows that our training pipeline could indicate the improvement from longer look-back window size. However, none of the three changes to the learning rate, training epoch or learning rate schedule could narrow the gap between the MSE of short and long input window size. The result therefore show that these three changes do not improve a long-input performance but they do not show that the self-attention loses temporal information.
+
+\begin{table}[H]
+  \centering
+  \footnotesize              % 8pt with 5pt column padding: fits the 5.5in text width
+  \setlength{\tabcolsep}{5pt}
+  \caption{Test MSE (mean $\pm$ SD over three seeds) at $T=720$.
+  $\Delta = \mathrm{MSE}(336) - \mathrm{MSE}(96)$, computed per seed; a negative $\Delta$ means the longer window helps.
+  Epochs: maximum epochs\,/\,early-stopping patience.}
+  \label{tab:results}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{ETTh1} & \multicolumn{3}{c}{Electricity} \\
+    \cmidrule(lr){3-5} \cmidrule(l){6-8}
+    Arm & Epochs & $L=96$ & $L=336$ & $\Delta$ & $L=96$ & $L=336$ & $\Delta$ \\
+    \midrule
+    Default  & 10  & $\ms{1.117}{0.108}$ & $\ms{1.138}{0.081}$ & $\ms{+0.021}{0.114}$ & $\ms{0.301}{0.029}$ & $\ms{0.302}{0.017}$ & $\ms{+0.001}{0.038}$ \\
+    Tuned    & 10  & $\ms{1.054}{0.039}$ & $\ms{1.109}{0.084}$ & $\ms{+0.056}{0.071}$ & $\ms{0.283}{0.005}$ & $\ms{0.290}{0.013}$ & $\ms{+0.007}{0.010}$ \\
+    Extended & 20 & $\ms{1.054}{0.039}$ & $\ms{1.107}{0.088}$ & $\ms{+0.054}{0.074}$ & $\ms{0.283}{0.005}$ & $\ms{0.290}{0.013}$ & $\ms{+0.007}{0.010}$ \\
+    Delayed  & 20 & $\ms{1.081}{0.063}$ & $\ms{1.098}{0.102}$ & $\ms{+0.016}{0.075}$ & $\ms{0.283}{0.005}$ & $\ms{0.291}{0.012}$ & $\ms{+0.008}{0.009}$ \\
+    \midrule
+    DLinear  & 20  & $\ms{0.541}{0.025}$ & $\ms{0.486}{0.011}$ & $\ms{-0.055}{0.030}$ & $\ms{0.243}{0.000}$ & $\ms{0.204}{0.000}$ & $\ms{-0.039}{0.000}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Discussion and limitations}
+Within the experiment setting for the alternative hypothesis, the learning rate, the epoch setting and the learning rate schedule do not explain why the vanilla transformer fails to benefit from a longer look-back window. Parameter tuning lowered the test error at both window size but did not show the transformer model could perform better at $L = 336$ if conduct a hyperparameter tuning rather than utilize default setup as the orginal paper. Optimization only changed overall accuracy, not the use of extra history. Our result therefore do not support the alternative hypothesis, but adds some support to the conclusion the orginal paper draws from Fig.~4 of~\citep{zeng2023}. 
+
+Our conclusion are limited in three aspects. We tested only the vanilla transformer on two datasets at $T = 720$. We tuned only the learning rate, the training epoch and the learning rate schedule. Other parameters like dropout, weight decay or model size stayed as paper's default setting due to compute and time limitation. Besides, in the Extended and Delayed group, validation loss reached its minimum within the first five epochs. The model overfit quickly but our design cannot tell whether the outcome come from attetion or from model capacity or optimization. our coclusion is also limited to the point-wise vanilla transformer of the original benchmark, which uses one token per time step. Later work suggests other reasons for its failure to use long inputs by replacing different tokenizer, such as processing variable in patches \citep{nie2023patchtst} or embedding whole variates as tokens \citep{liu2024itransformer}. And research done by \citet{ilbert2024samformer} attributed the poor gneralization under longer input window size to the trainability of attention rather than the model capability.
+
+With more compute, tuning dropout, weight decay and model size seperately at each look-back window size would test to prove whetehr the fast overfitting comes from capacity. And more transformer variants would show how strong the result generalizes.
+
+After reading papers, we learned that a transformer is not automatically a better long-horizon forecaster, whether it can make full use of a long history input depends on the architecture design around attention module. Our run show the limit. Tuning the learning rate lowered the vanilla transformer's error at both look-back window in the experiment but still did not help on average. When reading papers, we will now start by locating the central claim first and then dig into it through definition about what the paper shows and then to the support data.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem[Zeng et~al.(2023)Zeng, Chen, Zhang, and Xu]{zeng2023}
+Ailing Zeng, Muxi Chen, Lei Zhang, and Qiang Xu.
+Are Transformers Effective for Time Series Forecasting?
+In \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+37(9):11121--11128, 2023.
+\href{https://doi.org/10.1609/aaai.v37i9.26317}{doi:10.1609/aaai.v37i9.26317}.
+Extended version: \url{https://arxiv.org/abs/2205.13504}.
+
+\bibitem[Nie et~al.(2023)Nie, Nguyen, Sinthong, and Kalagnanam]{nie2023patchtst}
+Yuqi Nie, Nam H. Nguyen, Phanwadee Sinthong, and Jayant Kalagnanam.
+A Time Series is Worth 64 Words: Long-term Forecasting with Transformers.
+In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem[Liu et~al.(2024)Liu, Hu, Zhang, Wu, Wang, Ma, and Long]{liu2024itransformer}
+Yong Liu, Tengge Hu, Haoran Zhang, Haixu Wu, Shiyu Wang, Lintao Ma, and Mingsheng Long.
+iTransformer: Inverted Transformers Are Effective for Time Series Forecasting.
+In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem[Ilbert et~al.(2024)Ilbert, Odonnat, Feofanov, Virmaux, Paolo, Palpanas, and Redko]{ilbert2024samformer}
+Romain Ilbert, Ambroise Odonnat, Vasilii Feofanov, Aladin Virmaux, Giuseppe Paolo, Themis Palpanas, and Ievgen Redko.
+SAMformer: Unlocking the Potential of Transformers in Time Series Forecasting with Sharpness-Aware Minimization and Channel-Wise Attention.
+In \emph{Proceedings of the 41st International Conference on Machine Learning},
+volume 235 of \emph{Proceedings of Machine Learning Research}, pages 20924--20954, 2024.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Training arms}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Training arms. All arms use $T=720$ on ETTh1 and Electricity, at $L\in\{96,336\}$, with 3 seeds.
+  Each Transformer arm changes one part of the setup relative to the row above.
+  Learning rates are selected on the validation set for each dataset and $L$.}
+  \label{tab:arms}
+  \begin{tabular}{@{}llcl@{}}
+    \toprule
+    Group & Learning rate & Epochs\,/\,patience & Schedule \\
+    \midrule
+    Default  & 1e-4                           & 10\,/\,3  & halve every epoch \\
+    Tuned    & best of \{3e-5, 1e-4, 3e-4\}   & 10\,/\,3  & halve every epoch \\
+    Extended & tuned                          & 20\,/\,20 & halve every epoch \\
+    Delayed  & tuned                          & 20\,/\,20 & constant 15 epochs, then $\times0.1$ \\
+    \midrule
+    DLinear  & best of \{0.001, 0.005, 0.01\} & 20\,/\,3  & halve every epoch \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

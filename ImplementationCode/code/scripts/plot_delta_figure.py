@@ -1,10 +1,10 @@
 """Per-seed change in test MSE from L=96 to L=336, for the report's results figure.
 
-Reads result/report_bundle/paired_length_differences.csv and writes
-result/figures/delta_per_seed.{pdf,png}.
+Reads ImplementationCode/result/report_bundle/paired_length_differences.csv and
+writes ImplementationCode/result/figures/delta_per_seed.{pdf,png}.
 
 Run from the repository root:
-    uv run --with matplotlib python code/scripts/plot_delta_figure.py
+    uv run --with matplotlib python ImplementationCode/code/scripts/plot_delta_figure.py
 """
 
 import csv

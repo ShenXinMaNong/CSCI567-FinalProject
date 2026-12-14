@@ -7,7 +7,8 @@ beyond each edge to check whether the length-effect result depends on that bound
 ## What ran
 
 - Same instance (GRID A100X-20C), same frozen source snapshot and datasets as `ltsf-final-v1`. Before
-  launch, `code/scripts/lr_extension.py` checks every file hash against `report_bundle/frozen_manifest.json`.
+  launch, `ImplementationCode/code/scripts/lr_extension.py` checks every file hash against
+  `report_bundle/frozen_manifest.json`.
 - Baseline protocol is unchanged: Transformer, T=720, L in {96, 336}, seeds 2021-2023, 10 epochs,
   patience 3, type1 schedule.
   - ETTh1 at LR 1e-5: 6 runs.
@@ -37,7 +38,8 @@ beyond each edge to check whether the length-effect result depends on that bound
 Model checkpoints (`*.pth`, 65 MB each) were not copied. They remain on the instance volume under
 `/workspace/experiments/ltsf-lr-extension-v1`.
 
-To regenerate `report/`, run `python3 code/scripts/lr_extension_report.py`. It needs only the
+To regenerate `report/`, run `python3 ImplementationCode/code/scripts/lr_extension_report.py` from the
+repository root. It needs only the
 standard library. The `original` rows reproduce `report_bundle/paired_length_differences.csv`
 exactly.
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Step 6: reproduce DLinear on ETTh1 (Table 2, L = 336). CPU is enough.
-# Usage (from FinalProject/code): bash scripts/run_dlinear_etth1.sh [head|paper]
+# Usage (from ImplementationCode/code): bash scripts/run_dlinear_etth1.sh [head|paper]
 #   head  = current models/DLinear.py (default init)
 #   paper = paper-era DLinear.py (commit 9d933a8, weights init to 1/L), see issue #39
 set -e
 cd "$(dirname "$0")/../LTSF-Linear"
 VARIANT=${1:-head}
-mkdir -p logs ../results
+OUT=../../result/dlinear_reproduction
+mkdir -p logs "$OUT"
 
 if [ "$VARIANT" = paper ]; then
   cp models/DLinear.py models/DLinear_head_backup.py
@@ -20,7 +21,7 @@ for T in 96 192 336 720; do
     --features M --seq_len 336 --pred_len $T --enc_in 7 --des Exp --itr 1 \
     --batch_size 32 --learning_rate 0.005 --num_workers 0 > $log 2>&1
   echo "T=$T  $(grep -oE 'mse:[0-9.]+, mae:[0-9.]+' $log)"
-done | tee ../results/dlinear_etth1_${VARIANT}.txt
+done | tee "$OUT/dlinear_etth1_${VARIANT}.txt"
 
 if [ "$VARIANT" = paper ]; then
   mv models/DLinear_head_backup.py models/DLinear.py

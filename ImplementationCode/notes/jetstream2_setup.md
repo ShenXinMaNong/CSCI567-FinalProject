@@ -162,7 +162,7 @@ tmux new -s exp
 # 第 1 步：测速（每个模型跑 1 个 epoch，L = 96 和 336）
 bash ../scripts/time_transformer.sh
 DATA=electricity bash ../scripts/time_transformer.sh
-cat logs/timing/summary.txt          # 把秒数填进 notes/compute_estimate.md
+cat logs/timing/summary.txt          # 把秒数填进 ImplementationCode/notes/compute_estimate.md
 
 # 第 2 步：主实验 A（先 1 个 seed）
 SEED=2021 bash ../patches/Formers_LookBackWindow_fixed.sh
@@ -233,6 +233,6 @@ js2 vol delete ltsf-vol   # 确定不需要后再删磁盘
 ## 8. 项目这边已经准备好的
 
 - ✅ 本机复现 DLinear（ETTh1，L = 336，4 个预测长度 + 3 个 seed），结果和论文对得上
-- ✅ 修好的 look-back 实验脚本 `code/patches/Formers_LookBackWindow_fixed.sh`
-- ✅ 测速脚本 `code/scripts/time_transformer.sh`（也有 Colab 版 `code/time_transformer.ipynb`）
+- ✅ 修好的 look-back 实验脚本 `ImplementationCode/code/patches/Formers_LookBackWindow_fixed.sh`
+- ✅ 测速脚本 `ImplementationCode/code/scripts/time_transformer.sh`（也有 Colab 版 `ImplementationCode/code/time_transformer.ipynb`）
 - ✅ 为 Jetstream2 调整脚本：checkpoint 存到 `/workspace/ckpt/`、`num_workers` 设为 4、`download_data.sh` 兼容 Mac 自带的 bash 3.2
