@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-shot setup: clone the paper's repo at a pinned commit, create a venv, apply
-# our patches, download the datasets we use. Run from FinalProject/code/.
+# our patches, download the datasets we use. Run from ImplementationCode/code/.
 set -e
 cd "$(dirname "$0")"
 

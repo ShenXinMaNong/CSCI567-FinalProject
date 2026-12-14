@@ -63,9 +63,9 @@ General: Table 2 has **no seeds and no error bars**; only Table 5 reports an ave
   initializes both linear layers to 1/L (a moving-average predictor) and has an unused
   `Linear_Decoder`; current HEAD uses PyTorch default init. Issue #39: current code does
   not reproduce the Exchange numbers; the old file does. Kept as
-  `code/patches/DLinear_paper_version.py`.
+  `ImplementationCode/code/patches/DLinear_paper_version.py`.
 - **Code vs. today's libraries.** `utils/tools.py` uses `np.Inf` (removed in NumPy 2);
-  one-line patch in `code/patches/numpy2_compat.patch`. Issue #123 reports drifted
+  one-line patch in `ImplementationCode/code/patches/numpy2_compat.patch`. Issue #123 reports drifted
   numbers on torch 2.9.
 
 ## 4. Central claim (method / claim / evidence)
